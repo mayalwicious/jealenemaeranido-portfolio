@@ -44,8 +44,8 @@ export const features = [
 export const publication = {
   title: 'A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine, and SMS Integration',
   authors: ['Jealene Mae Ranido'], // add your co-authors in the order they appear in the paper
-  venue: '',     // journal or conference name
-  year: '',      // e.g. '2026'
+  venue: 'Cognizance Journal of Multidisciplinary Studies (Vol. 6, Issue 5, ISSN: 0976-7797)',
+  year: '2026',
   link: 'https://www.academia.edu/167597174/A_Web_and_Mobile_Based_Veterinary_Clinic_Management_System_with_Pet_Monitoring_Real_Time_Telemedicine_and_SMS_Integration',
   doi: '',       // e.g. '10.1234/abcd.5678' (without https://doi.org/)
   summary: '',   // 1-3 sentences from your abstract, in plain words
@@ -71,37 +71,79 @@ export const experience = [
 // { title: 'Best Capstone Project', org: 'USTP Jasaan', year: '2026', image: 'images/achievements/capstone-award.jpg', note: 'Awarded during capstone defense.' }
 export const achievements = [
   {
+    title: "Dean's List — Third Honors",
+    org: 'USTP Jasaan · 2nd Sem AY 2023–2024',
+    year: 'July 2025',
+    image: 'images/achievements/deanslist2.jpg',
+    note: 'Recognized by the Society of Computer Enthusiasts during the 2025 Recognition Ceremony.',
+  },
+  {
+    title: "Dean's List — Second Honors",
+    org: 'USTP Jasaan · 1st Sem AY 2024–2025',
+    year: 'July 2025',
+    image: 'images/achievements/deanslist3.jpg',
+    note: 'Awarded for outstanding academic performance in the BSIT program.',
+  },
+  {
+    title: 'Values Formation — Certificate of Attendance',
+    org: 'USTP Jasaan · Office of Student Affairs',
+    year: 'October 2025',
+    image: 'images/achievements/certs.jpg',
+    note: 'Theme: “Living with Purpose, Leading with Values: Strengthening Service, Integrity, and Leadership in Student Life.”',
+  },
+  {
+    title: 'Practicing Data Privacy in the Workplace',
+    org: 'TESDA Online Program',
+    year: 'December 2025',
+    image: 'images/achievements/certs2.jpg',
+    note: 'Completed the eTESDA course on workplace data privacy practices.',
+  },
+  {
+    title: 'Certificate of Publication — Peer-Reviewed Journal',
+    org: 'Cognizance Journal of Multidisciplinary Studies',
+    year: 'May 2026',
+    image: 'images/achievements/certs1.jpg',
+    note: 'Published Vol. 6, Issue 5 (ISSN: 0976-7797, Impact Factor 5.183) for our FurEver Paw Care research paper.',
+  },
+  {
     title: "Dean's List — Third Honors (GPA 1.60)",
-    org: 'USTP Jasaan',
-    year: 'AY 2025–2026',
+    org: 'USTP Jasaan · AY 2025–2026',
+    year: 'June 2026',
     image: 'images/achievements/deanslist.jpg',
     note: 'Recognized for both 1st and 2nd Semester, awarded June 11, 2026.',
   },
   {
     title: 'Certificates of Recognition — Third Honors',
-    org: 'USTP Jasaan',
+    org: 'USTP Jasaan · AY 2025–2026',
     year: 'June 2026',
     image: 'images/achievements/deanslist1.jpg',
     note: 'Consecutive 1st and 2nd Semester Dean’s List awards (GPA 1.60).',
   },
   {
-    title: 'Capstone Defended — FurEver Paw Care',
-    org: 'USTP Jasaan',
-    year: 'Capstone Defense',
-    image: 'images/achievements/capstonedefended.jpg',
-    note: 'Presented and defended our web and mobile veterinary clinic management system.',
-  },
-  {
     title: 'Capstone Defense Presentation',
-    org: 'FurEver Paw Care',
-    year: 'Capstone Defense',
+    org: 'USTP Jasaan · FurEver Paw Care',
+    year: '2026',
     image: 'images/achievements/capstonedefense.jpg',
     note: 'Presenting the FurEver Paw Care web admin dashboard to the defense panel.',
   },
   {
+    title: 'Capstone Defense — Dashboard Walkthrough',
+    org: 'USTP Jasaan · FurEver Paw Care',
+    year: '2026',
+    image: 'images/achievements/capstonedefense1.jpg',
+    note: 'With our capstone team after showcasing the live system.',
+  },
+  {
+    title: 'Capstone Defended — FurEver Paw Care',
+    org: 'USTP Jasaan',
+    year: '2026',
+    image: 'images/achievements/capstonedefended.jpg',
+    note: 'Successfully presented and defended our web and mobile veterinary clinic management system.',
+  },
+  {
     title: 'Capstone Team — Defense Day',
     org: 'FurEver Paw Care',
-    year: 'Capstone Defense',
+    year: '2026',
     image: 'images/achievements/capstonedefended1.jpg',
     note: 'Celebrating a successful defense with the capstone development team.',
   },
