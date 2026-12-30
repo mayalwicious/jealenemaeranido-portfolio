@@ -1,0 +1,310 @@
+import { useState, useEffect, useRef } from 'react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone } from 'lucide-react'
+import { profile as p, skills, features, myRole, experience, publication as pub } from './data.js'
+
+const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
+const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
+
+const roles = ['Aspiring QA Engineer', 'IT student', 'Web developer']
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Typing effect that cycles through roles
+function Typer() {
+  const [i, setI] = useState(0)
+  const [n, setN] = useState(0)
+  const [del, setDel] = useState(false)
+  useEffect(() => {
+    if (reduced()) { setN(roles[i].length); return }
+    let t
+    if (!del && n < roles[i].length) t = setTimeout(() => setN(n + 1), 70)
+    else if (!del) t = setTimeout(() => setDel(true), 1800)
+    else if (n > 0) t = setTimeout(() => setN(n - 1), 35)
+    else { setDel(false); setI((i + 1) % roles.length) }
+    return () => clearTimeout(t)
+  }, [n, del, i])
+  return (
+    <p className="headline">
+      <span className="sr">Aspiring QA Engineer, IT student and web developer</span>
+      <span aria-hidden="true">{roles[i].slice(0, n)}<b className="caret" /></span>
+    </p>
+  )
+}
+
+const Shot = ({ src, label, className = '', onZoom }) => (
+  <div className={'shot ' + className}>
+    {src
+      ? (onZoom
+        ? <button className="zoom" onClick={onZoom} aria-label={'Enlarge ' + label}><img src={src} alt={label} loading="lazy" /></button>
+        : <img src={src} alt={label} />)
+      : <span><ImageIcon aria-hidden="true" />{label}<small>Image coming soon</small></span>}
+  </div>
+)
+
+// Full-screen image viewer
+function Lightbox({ list, n, setN, label, onClose }) {
+  useEffect(() => {
+    const key = e => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') setN((n + 1) % list.length)
+      if (e.key === 'ArrowLeft') setN((n - 1 + list.length) % list.length)
+    }
+    addEventListener('keydown', key)
+    document.body.style.overflow = 'hidden'
+    return () => { removeEventListener('keydown', key); document.body.style.overflow = '' }
+  }, [n, list.length])
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
+      <img key={n} src={list[n]} alt={`${label} ${n + 1} of ${list.length}`} onClick={e => e.stopPropagation()} />
+      <button className="lb-close" aria-label="Close" autoFocus onClick={onClose}><X /></button>
+      {list.length > 1 && <>
+        <button className="lb-prev" aria-label="Previous image" onClick={e => { e.stopPropagation(); setN((n - 1 + list.length) % list.length) }}><ChevronLeft /></button>
+        <button className="lb-next" aria-label="Next image" onClick={e => { e.stopPropagation(); setN((n + 1) % list.length) }}><ChevronRight /></button>
+        <p className="lb-count">{n + 1} / {list.length}</p>
+      </>}
+    </div>
+  )
+}
+const Section = ({ id, title, children, className = '' }) => (
+  <section id={id} className={className}><div className="wrap"><h2>{title}</h2>{children}</div></section>
+)
+
+function TestRun() {
+  const [run, setRun] = useState(0)
+  return (
+    <div className="run">
+      <div><strong>Why interview me?</strong>
+        <button onClick={() => setRun(run + 1)}><Play size={14} />{run ? 'Run again' : 'Run the check'}</button></div>
+      <ul key={run} aria-live="polite">
+        {checks.map((c, i) => <li key={c} className={run ? 'pass' : ''} style={{ animationDelay: i * 0.25 + 's' }}>
+          <i>{run > 0 && <Check size={13} />}</i>{c}</li>)}
+      </ul>
+    </div>
+  )
+}
+
+function Project() {
+  const [portalFilter, setPortalFilter] = useState('all')
+  const [active, setActive] = useState(0)
+  const [open, setOpen] = useState(false)
+  const [n, setN] = useState(0)
+  const [zoom, setZoom] = useState(false)
+  const visible = portalFilter === 'all'
+    ? features
+    : features.filter(f => {
+        const tag = (f[3] || '').toLowerCase()
+        return portalFilter === 'web' ? tag.includes('web') : tag.includes('mobile')
+      })
+  const safeActive = active < visible.length ? active : 0
+  const [title, text, imgs, portal] = visible[safeActive]
+  const list = [].concat(imgs || []).filter(Boolean) // one file name or a list of them
+  const pickPortal = key => {
+    setPortalFilter(prev => prev === key ? 'all' : key)
+    setActive(0)
+    setN(0)
+  }
+  return (
+    <Section id="project" title="FurEver Paw Care" className="dark">
+      <p className="lead">A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine, and SMS Integration.</p>
+      <p>Our team’s capstone for Balingasag Dog and Cat Pet’s Clinic in Misamis Oriental, built with two dedicated portals to improve clinic operations and give pet owners convenient access to veterinary services.</p>
+      <div className="portals">
+        <button type="button" className="portal" aria-pressed={portalFilter === 'web'} onClick={() => pickPortal('web')}>
+          <Monitor aria-hidden="true" />
+          <div>
+            <h3>Web · Admin Portal</h3>
+            <p>Used by clinic staff and administrators to manage operations, appointments, pet records, inventory, announcements, and SMS reminders.</p>
+            <span className="portal-action">{portalFilter === 'web' ? 'Showing Web features · Click to show all' : 'Show Web features →'}</span>
+          </div>
+        </button>
+        <button type="button" className="portal" aria-pressed={portalFilter === 'mobile'} onClick={() => pickPortal('mobile')}>
+          <Smartphone aria-hidden="true" />
+          <div>
+            <h3>Mobile App · User Portal</h3>
+            <p>Used by pet owners to book visits, monitor their pets, join telemedicine consultations, and view clinic updates and tutorials.</p>
+            <span className="portal-action">{portalFilter === 'mobile' ? 'Showing Mobile features · Click to show all' : 'Show Mobile features →'}</span>
+          </div>
+        </button>
+      </div>
+      <div className="explorer">
+        <div className="tabs">{visible.map((f, i) =>
+          <button key={f[0]} aria-pressed={i === safeActive} onClick={() => { setActive(i); setN(0) }}>{f[0]}</button>)}</div>
+        <div key={title} className="fade">
+          <Shot src={list[n]} label={title + ' screenshot'} onZoom={() => setZoom(true)} />
+          {list.length > 1 && <div className="thumbs">{list.map((s, i) =>
+            <button key={s} aria-label={`Show screenshot ${i + 1}`} aria-pressed={i === n} onClick={() => setN(i)}><img src={s} alt="" loading="lazy" /></button>)}</div>}
+          {portal && <p className="portal-tag">{portal}</p>}
+          <p aria-live="polite">{text}</p>
+        </div>
+      </div>
+      {zoom && list.length > 0 && <Lightbox list={list} n={n} setN={setN} label={title} onClose={() => setZoom(false)} />}
+      <ul className="tags">{['React', 'Node.js', 'Express.js', 'MySQL', 'JavaScript', 'Expo Go', 'Figma', 'SMS API'].map(t => <li key={t}>{t}</li>)}</ul>
+      <div className="actions">
+        <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide my role' : 'View my role'}</button>
+        {p.demo && <a className="btn live" href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Visit web admin portal</a>}
+        {p.repo && <a className="btn ghost" href={p.repo} target="_blank" rel="noreferrer">GitHub repository</a>}
+      </div>
+      {open && <div className="role"><h3>My personal contributions</h3>
+        <ul>{myRole.map(r => <li key={r}>{r}</li>)}</ul>
+        <p>The finished capstone is a collaborative team project. The list above covers my part in it.</p></div>}
+    </Section>
+  )
+}
+
+function Research() {
+  const [copied, setCopied] = useState(false)
+  const url = pub.link || (pub.doi && 'https://doi.org/' + pub.doi)
+  const citation = [pub.authors.join(', '), pub.year && `(${pub.year})`, pub.title + '.', pub.venue && pub.venue + '.', pub.doi ? 'https://doi.org/' + pub.doi : pub.link]
+    .filter(Boolean).join(' ')
+  async function copy() {
+    try { await navigator.clipboard.writeText(citation); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch {}
+  }
+  return (
+    <Section id="research" title="Published research">
+      <div className="paper">
+        <FileText className="paper-icon" aria-hidden="true" />
+        <div>
+          {(pub.venue || pub.year) && <p className="venue">{[pub.venue, pub.year].filter(Boolean).join(' · ')}</p>}
+          <h3>{pub.title}</h3>
+          <p className="authors">{pub.authors.map((a, i) => <span key={a}>{i > 0 && ', '}{a === p.name ? <strong>{a}</strong> : a}</span>)}</p>
+          {pub.summary && <p>{pub.summary}</p>}
+          <div className="actions">
+            {url && <a className="btn" href={url} target="_blank" rel="noreferrer">Read the paper</a>}
+            <button className="btn ghost" onClick={copy}><Copy size={16} /> {copied ? 'Citation copied' : 'Copy citation'}</button>
+          </div>
+          <p role="status" className="sr">{copied ? 'Citation copied to clipboard' : ''}</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function ContactForm() {
+  const [status, setStatus] = useState('')
+  async function send(e) {
+    e.preventDefault()
+    const form = e.target
+    const d = Object.fromEntries(new FormData(form))
+    if (!p.formEndpoint) {
+      location.href = `mailto:${p.email}?subject=${encodeURIComponent('Portfolio message from ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n' + d.name + '\n' + d.email)}`
+      return setStatus('Your email app should open. Press send there to deliver the message.')
+    }
+    setStatus('Sending…')
+    try {
+      const r = await fetch(p.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      if (!r.ok) throw new Error()
+      form.reset(); setStatus('Message sent.')
+    } catch { setStatus('Message not sent. Please email me directly instead.') }
+  }
+  return (
+    <form onSubmit={send}>
+      <label>Name<input name="name" required autoComplete="name" /></label>
+      <label>Email<input name="email" type="email" required autoComplete="email" /></label>
+      <label>Message<textarea name="message" rows="4" required /></label>
+      <button className="btn">{p.formEndpoint ? 'Send message' : 'Write email'}</button>
+      <p role="status">{status}</p>
+    </form>
+  )
+}
+
+export default function App() {
+  const [menu, setMenu] = useState(false)
+  const [active, setActive] = useState('')
+  const [scrolled, setScrolled] = useState(false)
+  const bar = useRef(null)
+
+  // Scroll progress bar and header shadow
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`
+      setScrolled(scrollY > 10)
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Highlight the menu link of the section on screen
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s))
+    return () => io.disconnect()
+  }, [])
+
+  // Fade content up as it scrolls into view
+  useEffect(() => {
+    if (reduced()) return
+    const els = document.querySelectorAll('main section .wrap > :not(dl):not(.interests), main dl > div, .interests li')
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return
+      const el = e.target
+      el.classList.add('in')
+      io.unobserve(el)
+      setTimeout(() => el.classList.remove('reveal', 'in'), 1400) // hand hover effects back
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+    els.forEach(el => {
+      el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 4))
+      el.classList.add('reveal')
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  return (<>
+    <div className="progress" ref={bar} aria-hidden="true" />
+    <header className={scrolled ? 'scrolled' : ''}><div className="wrap">
+      <a className="logo" href="#top">Jealene Ranido</a>
+      <button className="toggle" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <nav className={menu ? 'open' : ''}>{nav.map(n => <a key={n} href={'#' + n.toLowerCase()} className={active === n.toLowerCase() ? 'active' : ''} aria-current={active === n.toLowerCase() ? 'true' : undefined} onClick={() => setMenu(false)}>{n}</a>)}</nav>
+    </div></header>
+    <main id="top">
+      <div className="wrap hero">
+        <div>
+          <h1>{p.name}</h1>
+          <Typer />
+          <p>I’m a fourth-year BSIT student who has built a system from design to debugging. Now I’m looking for an OJT where I can learn to test software well.</p>
+          <div className="actions"><a className="btn" href="#project">View my projects</a><a className="btn ghost" href="#contact">Contact me</a>
+            {p.linkedin && <a className="icon-btn" href={p.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={20} /></a>}
+            {p.github && <a className="icon-btn" href={p.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={20} /></a>}</div>
+        </div>
+        <div className="side"><Shot src={p.photo} label={'Photo of ' + p.name} className="portrait" /><TestRun /></div>
+      </div>
+      <Section id="about" title="About me">
+        <div className="two">
+          <p className="lead">Building software taught me how many ways it can break. That is why quality assurance interests me.</p>
+          <div>
+            <p>I study Information Technology at USTP Jasaan. Through academic projects I’ve developed web systems, designed mobile interfaces, researched, documented, and worked in teams.</p>
+            <p>Leading our capstone meant writing code, debugging it, and explaining our decisions at defense. I’m detail-oriented, responsible, and still learning, and I want to grow in QA, testing, and development with people who care about quality.</p>
+          </div>
+        </div>
+      </Section>
+      <Section id="skills" title="Technical skills">
+        <dl>{skills.map(([g, list]) => <div key={g}><dt>{g}</dt><dd><ul className="tags">{list.map(s => <li key={s}>{s}</li>)}</ul></dd></div>)}</dl>
+      </Section>
+      <Project />
+      <Research />
+      <Section id="experience" title="Project and academic experience">
+        {experience.map(([role, where, text]) => <article key={role}><div><h3>{role}</h3><span>{where}</span></div><p>{text}</p></article>)}
+      </Section>
+      <Section id="education" title="Education" className="blush">
+        <h3>Bachelor of Science in Information Technology</h3>
+        <p>University of Science and Technology of Southern Philippines (USTP), Jasaan Campus<br />Expected graduation: 2027</p>
+      </Section>
+      <Section id="interests" title="Career interests">
+        <ul className="interests">{['Quality Assurance Engineering', 'Software Testing', 'Web Development', 'UI/UX Design', 'Software Quality and Improvement'].map(i => <li key={i}>{i}</li>)}</ul>
+      </Section>
+      <Section id="contact" title="Let’s talk about your OJT opening">
+        <div className="two">
+          <div className="contact">
+            <a href={'mailto:' + p.email}><Mail />{p.email}</a>
+            <a href={'tel:' + p.phone.replace(/\s/g, '')}><Phone />{p.phone}</a>
+            <span><MapPin />Philippines</span>
+            {p.linkedin && <a href={p.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn profile</a>}
+            {p.github && <a href={p.github} target="_blank" rel="noreferrer"><Github />GitHub profile</a>}
+          </div>
+          <ContactForm />
+        </div>
+      </Section>
+    </main>
+    <footer><div className="wrap">{p.name}, aspiring QA Engineer and IT student<br />© {new Date().getFullYear()} All rights reserved.</div></footer>
+  </>)
+}
