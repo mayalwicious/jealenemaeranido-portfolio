@@ -16,14 +16,14 @@ export const profile = {
 export const skills = [
   ['Testing and quality', ['Software testing fundamentals', 'Postman', 'Debugging']],
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React']],
-  ['Backend and data', ['Node.js', 'Express.js', 'MySQL (refreshing and strengthening)']],
+  ['Backend and data', ['Node.js', 'Express.js', 'Supabase', 'PostgreSQL']],
   ['Design and collaboration', ['Figma', 'UI/UX design', 'GitHub', 'Visual Studio Code']],
   ['Communication', ['System documentation', 'Technical research']],
 ]
 
 export const learning = [
   ['Playwright / Cypress', 'Automated end-to-end UI testing'],
-  ['SQL joins & indexing', 'Refreshing and strengthening MySQL queries'],
+  ['SQL joins & indexing', 'Strengthening PostgreSQL & Supabase queries'],
   ['Postman test scripts', 'Writing API assertions and collections'],
   ['ISTQB fundamentals', 'Structured test design and bug reporting'],
 ]

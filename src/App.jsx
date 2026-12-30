@@ -165,7 +165,7 @@ function Project() {
           <div className="arch-node arch-core"><Server size={18} aria-hidden="true" /><div><strong>Backend Server</strong><span>Node.js · Express.js</span></div></div>
           <div className="arch-arrow" aria-hidden="true"><ArrowRight size={20} /><span>Queries / Alerts</span></div>
           <div className="arch-col">
-            <div className="arch-node"><Database size={18} aria-hidden="true" /><div><strong>MySQL Database</strong><span>Records, appointments &amp; stock</span></div></div>
+            <div className="arch-node"><Database size={18} aria-hidden="true" /><div><strong>Supabase (PostgreSQL)</strong><span>Records, appointments &amp; stock</span></div></div>
             <div className="arch-node"><MessageSquare size={18} aria-hidden="true" /><div><strong>SMS API</strong><span>Automated text reminders</span></div></div>
           </div>
         </div>
@@ -183,7 +183,7 @@ function Project() {
           </div>
         )}
       </div>
-      <ul className="tags">{['React', 'Node.js', 'Express.js', 'MySQL', 'JavaScript', 'Expo Go', 'Figma', 'SMS API'].map(t => <li key={t}>{t}</li>)}</ul>
+      <ul className="tags">{['React', 'Node.js', 'Express.js', 'Supabase', 'PostgreSQL', 'JavaScript', 'Expo Go', 'Figma', 'SMS API'].map(t => <li key={t}>{t}</li>)}</ul>
       <div className="actions">
         <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide my role' : 'View my role'}</button>
         {p.demo && <a className="btn live" href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Visit web admin portal</a>}
