@@ -427,7 +427,7 @@ header{background:#fcf8f5e0;backdrop-filter:blur(12px);-webkit-backdrop-filter:b
 .achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .achieve-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .achieve-img{display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:var(--cream);cursor:zoom-in;overflow:hidden}
-.achieve-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.achieve-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .4s ease}
 .achieve-card:hover .achieve-img img{transform:scale(1.04)}
 .achieve-card figcaption{padding:16px 18px}
 .achieve-meta{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--rose);margin-bottom:4px}

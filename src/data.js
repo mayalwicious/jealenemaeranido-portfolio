@@ -69,4 +69,33 @@ export const experience = [
 // Add your achievement or certificate photos in /public/images/achievements/.
 // Example entry:
 // { title: 'Best Capstone Project', org: 'USTP Jasaan', year: '2026', image: 'images/achievements/capstone-award.jpg', note: 'Awarded during capstone defense.' }
-export const achievements = []
+export const achievements = [
+  {
+    title: "Dean's List — Third Honors (GPA 1.60)",
+    org: 'USTP Jasaan',
+    year: 'AY 2025–2026',
+    image: 'images/achievements/deanslist.jpg',
+    note: 'Recognized for both 1st and 2nd Semester, awarded June 11, 2026.',
+  },
+  {
+    title: 'Certificates of Recognition — Third Honors',
+    org: 'USTP Jasaan',
+    year: 'June 2026',
+    image: 'images/achievements/deanslist1.jpg',
+    note: 'Consecutive 1st and 2nd Semester Dean’s List awards (GPA 1.60).',
+  },
+  {
+    title: 'Capstone Defended — FurEver Paw Care',
+    org: 'USTP Jasaan',
+    year: 'Capstone Defense',
+    image: 'images/achievements/capstonedefended.jpg',
+    note: 'Presented and defended our web and mobile veterinary clinic management system.',
+  },
+  {
+    title: 'Capstone Team — Defense Day',
+    org: 'FurEver Paw Care',
+    year: 'Capstone Defense',
+    image: 'images/achievements/capstonedefended1.jpg',
+    note: 'Celebrating a successful defense with the capstone development team.',
+  },
+]
