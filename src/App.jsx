@@ -5,7 +5,7 @@ import { profile as p, skills, features, myRole, experience, publication as pub 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
 
-const roles = ['Aspiring QA Engineer', 'IT student', 'Web developer']
+const roles = ['IT Student', 'Aspiring QA Engineer', 'Web Developer']
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Typing effect that cycles through roles
@@ -24,7 +24,7 @@ function Typer() {
   }, [n, del, i])
   return (
     <p className="headline">
-      <span className="sr">Aspiring QA Engineer, IT student and web developer</span>
+      <span className="sr">IT student, aspiring QA Engineer and web developer</span>
       <span aria-hidden="true">{roles[i].slice(0, n)}<b className="caret" /></span>
     </p>
   )
