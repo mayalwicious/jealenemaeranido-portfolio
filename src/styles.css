@@ -273,3 +273,26 @@ nav a.active{color:var(--rose)}
 .copy-btn.copied{background:#23735a;border-color:#23735a;color:#fff}
 [data-theme=dark] .copy-btn:hover{background:#2a2035;border-color:var(--rose)}
 [data-theme=dark] .copy-btn.copied{background:#2e9574;border-color:#2e9574;color:#fff}
+
+/* ---------- Resume button & print-friendly view ---------- */
+.resume-btn{display:inline-flex;align-items:center;gap:8px}
+.resume-btn.soon{opacity:.68;cursor:not-allowed;border-style:dashed}
+.resume-btn.soon:hover{background:transparent;color:var(--navy);border-color:var(--navy);transform:none;box-shadow:none}
+[data-theme=dark] .resume-btn.soon:hover{color:var(--navy);border-color:#f3eef155}
+
+@media print{
+  @page{margin:16mm}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  body,[data-theme=dark]{background:#fff!important;color:#111!important;font-size:11pt}
+  header,.progress,.toggle,.theme-btn,.run,.actions,.tabs,.thumbs,.copy-btn,form,.lightbox,.phone-notch,.phone-bar{display:none!important}
+  section,.hero{padding:18px 0!important;break-inside:avoid}
+  .dark,.blush,.paper,.portal,.role{background:#fff!important;color:#111!important;border-color:#ccc!important}
+  .portrait{width:120px!important;height:150px!important;border-radius:12px!important;margin:0!important}
+  .hero{grid-template-columns:1fr auto!important;gap:20px!important;border-bottom:2px solid #1a2140}
+  .headline,.venue{color:#9c3a5c!important}
+  .tags li{border-color:#888!important;color:#111!important;background:none!important}
+  .portal-tag{color:#9c3a5c!important;background:none!important;padding:0!important}
+  .explorer{grid-template-columns:1fr!important}
+  .explorer .shot{max-width:420px;border:1px solid #ddd}
+  a{text-decoration:none!important;color:#111!important}
+}

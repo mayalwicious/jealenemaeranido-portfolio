@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon } from 'lucide-react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download } from 'lucide-react'
 import { profile as p, skills, features, myRole, experience, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
@@ -323,6 +323,9 @@ export default function App() {
           <Typer />
           <p>I’m a fourth-year BSIT student who has built a system from design to debugging. Now I’m looking for an OJT where I can learn to test software well.</p>
           <div className="actions"><a className="btn" href="#project">View my projects</a><a className="btn ghost" href="#contact">Contact me</a>
+            {p.resume
+              ? <a className="btn ghost resume-btn" href={p.resume} download><Download size={16} /> Resume (PDF)</a>
+              : <button type="button" className="btn ghost resume-btn soon" disabled title="Resume PDF coming soon"><Download size={16} /> Resume · coming soon</button>}
             {p.linkedin && <a className="icon-btn" href={p.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={20} /></a>}
             {p.github && <a className="icon-btn" href={p.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={20} /></a>}</div>
         </div>

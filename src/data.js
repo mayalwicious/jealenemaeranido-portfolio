@@ -8,6 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/jealene-mae-ranido-19034443b/',
   repo: '',          // FurEver Paw Care repository
   demo: '',          // FurEver Paw Care live website, full https:// link
+  resume: '',        // put your PDF in /public and write the file name, e.g. 'Jealene-Ranido-Resume.pdf'
   formEndpoint: '',  // e.g. your Formspree URL
 }
 
