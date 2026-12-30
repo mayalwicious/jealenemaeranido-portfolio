@@ -97,6 +97,7 @@ function Project() {
   const safeActive = active < visible.length ? active : 0
   const [title, text, imgs, portal] = visible[safeActive]
   const list = [].concat(imgs || []).filter(Boolean) // one file name or a list of them
+  const isMobile = portalFilter === 'mobile' || (portal || '').toLowerCase() === 'mobile · user portal'
   const pickPortal = key => {
     setPortalFilter(prev => prev === key ? 'all' : key)
     setActive(0)
@@ -127,9 +128,21 @@ function Project() {
       <div className="explorer">
         <div className="tabs">{visible.map((f, i) =>
           <button key={f[0]} aria-pressed={i === safeActive} onClick={() => { setActive(i); setN(0) }}>{f[0]}</button>)}</div>
-        <div key={title} className="fade">
-          <Shot src={list[n]} label={title + ' screenshot'} onZoom={() => setZoom(true)} />
-          {list.length > 1 && <div className="thumbs">{list.map((s, i) =>
+        <div key={title + '-' + isMobile} className="fade">
+          {isMobile ? (
+            <div className="phone-stage">
+              <div className="phone-frame">
+                <div className="phone-notch" aria-hidden="true" />
+                <div className="phone-screen">
+                  <Shot src={list[n]} label={title + ' screenshot'} onZoom={() => setZoom(true)} />
+                </div>
+                <div className="phone-bar" aria-hidden="true" />
+              </div>
+            </div>
+          ) : (
+            <Shot src={list[n]} label={title + ' screenshot'} onZoom={() => setZoom(true)} />
+          )}
+          {list.length > 1 && <div className={isMobile ? 'thumbs thumbs-center' : 'thumbs'}>{list.map((s, i) =>
             <button key={s} aria-label={`Show screenshot ${i + 1}`} aria-pressed={i === n} onClick={() => setN(i)}><img src={s} alt="" loading="lazy" /></button>)}</div>}
           {portal && <p className="portal-tag">{portal}</p>}
           <p aria-live="polite">{text}</p>

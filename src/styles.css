@@ -157,3 +157,18 @@ nav a.active{color:var(--rose)}
 .portal-action{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:600;color:var(--blush)}
 .portal-tag{display:inline-block;margin-bottom:6px;padding:2px 12px;border-radius:20px;background:#ffffff14;color:var(--blush);font-size:.82rem;font-weight:600;letter-spacing:.02em}
 @media(max-width:820px){.portals{grid-template-columns:1fr}}
+
+/* ---------- Phone mockup ---------- */
+.phone-stage{display:grid;place-items:center;padding:24px 16px;margin-bottom:14px;border-radius:14px;background:radial-gradient(circle at 50% 45%,#f5d5da22,#ffffff08 65%)}
+.phone-frame{position:relative;width:min(260px,100%);padding:12px;border-radius:38px;background:linear-gradient(145deg,#2b3358,#11162b);border:2px solid #ffffff26;box-shadow:0 28px 50px -22px #000,inset 0 1px 0 #ffffff2e}
+.phone-frame::before,.phone-frame::after{content:'';position:absolute;background:#2f3860;border-radius:3px}
+.phone-frame::before{left:-4px;top:92px;width:3px;height:36px;box-shadow:0 48px 0 #2f3860}
+.phone-frame::after{right:-4px;top:116px;width:3px;height:52px}
+.phone-notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:74px;height:18px;border-radius:12px;background:#0b0f1f;z-index:2}
+.phone-screen{border-radius:28px;overflow:hidden;background:#0f1428;aspect-ratio:9/19.5}
+.explorer .phone-screen .shot{aspect-ratio:9/19.5;margin:0;border-radius:0;background:#161d38;padding:12px}
+.explorer .phone-screen .shot:has(img){padding:0}
+.explorer .phone-screen .shot img{object-fit:cover;object-position:top center}
+.explorer .phone-screen .shot span{font-size:.86rem;line-height:1.4;color:#e6e8f0;padding-top:16px}
+.phone-bar{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);width:86px;height:4px;border-radius:4px;background:#ffffff80;z-index:2;pointer-events:none}
+.thumbs-center{justify-content:center}
