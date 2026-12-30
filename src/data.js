@@ -15,7 +15,7 @@ export const profile = {
 
 export const skills = [
   ['Testing and quality', ['Software testing fundamentals', 'Postman', 'Debugging']],
-  ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React']],
+  ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite']],
   ['Backend and data', ['Node.js', 'Express.js', 'Supabase', 'PostgreSQL']],
   ['Design and collaboration', ['Figma', 'UI/UX design', 'GitHub', 'Visual Studio Code']],
   ['Communication', ['System documentation', 'Technical research']],
