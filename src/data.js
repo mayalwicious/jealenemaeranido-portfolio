@@ -92,6 +92,13 @@ export const achievements = [
     note: 'Theme: “Living with Purpose, Leading with Values: Strengthening Service, Integrity, and Leadership in Student Life.”',
   },
   {
+    title: 'Ignite Philippines — Certificate of Content Completion',
+    org: 'Wadhwani Foundation · 42 hours',
+    year: 'November 2025',
+    image: 'images/achievements/certs3.jpg',
+    note: 'Completed 42 hours of training in ideation, business modeling, and financial planning.',
+  },
+  {
     title: 'Practicing Data Privacy in the Workplace',
     org: 'TESDA Online Program',
     year: 'December 2025',
