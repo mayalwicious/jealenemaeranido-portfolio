@@ -416,7 +416,11 @@ header{background:#fcf8f5e0;backdrop-filter:blur(12px);-webkit-backdrop-filter:b
 .btn:hover{box-shadow:0 12px 26px -10px #9c3a5c99}
 [data-theme=dark] .btn:hover{box-shadow:0 12px 28px -10px #f08ab088}
 
-@media(pointer:coarse),(prefers-reduced-motion:reduce){
+@media(pointer:coarse){
+  .holo-glare{display:none!important}
+  .portrait-wrap,.tilt-card{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
   .constellation,.ambient-orbs,.holo-glare,.arch-core::after{display:none!important}
   .portrait-wrap,.tilt-card{transform:none!important}
 }

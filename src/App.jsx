@@ -454,13 +454,13 @@ export default function App() {
   const [showTop, setShowTop] = useState(false)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
-    return localStorage.getItem('theme') || 'dark'
+    return localStorage.getItem('theme-v2') || 'dark'
   })
   const bar = useRef(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    localStorage.setItem('theme-v2', theme)
   }, [theme])
 
   // Scroll progress bar and header shadow
