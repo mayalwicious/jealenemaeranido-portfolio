@@ -3,7 +3,7 @@ export const profile = {
   name: 'Jealene Mae Ranido',
   email: 'jealeneranido28@gmail.com',
   phone: '+63 935 971 8924',
-  photo: 'images/jealenemaeranido-id-pic.png',
+  photo: 'images/jealenemaeranido-id-pic.jpg',
   github: 'https://github.com/mayalwicious',
   linkedin: 'https://www.linkedin.com/in/jealene-mae-ranido-19034443b/',
   repo: '',          // FurEver Paw Care repository
@@ -29,7 +29,7 @@ export const learning = [
 ]
 
 export const features = [
-  ['Clinic management', 'Daily veterinary clinic operations in the web admin portal.', ['images/web-portal/welcomescreen.png', 'images/web-portal/loginscreen.png'], 'Web · Admin portal'],
+  ['Clinic management', 'Daily veterinary clinic operations in the web admin portal.', ['images/web-portal/welcomescreen.jpg', 'images/web-portal/loginscreen.jpg'], 'Web · Admin portal'],
   ['Pet health records', 'Electronic records for each pet.', '', 'Web · Admin portal'],
   ['Appointments', 'Scheduling and managing clinic visits.', '', 'Web & Mobile'],
   ['Pet monitoring', 'Keeping track of a pet’s condition.', '', 'Web & Mobile'],

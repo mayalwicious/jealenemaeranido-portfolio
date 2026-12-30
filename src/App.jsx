@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, Video, Compass } from 'lucide-react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass } from 'lucide-react'
 import { profile as p, skills, learning, features, myRole, experience, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
@@ -284,6 +284,7 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
+  const [showTop, setShowTop] = useState(false)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light'
     return localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
@@ -301,6 +302,7 @@ export default function App() {
       const max = document.documentElement.scrollHeight - innerHeight
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`
       setScrolled(scrollY > 10)
+      setShowTop(scrollY > 400)
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
@@ -411,5 +413,8 @@ export default function App() {
       </Section>
     </main>
     <footer><div className="wrap">{p.name}, IT student and aspiring QA Engineer<br />© {new Date().getFullYear()} All rights reserved.<small className="footer-note">Built with React &amp; Vite · Tested for responsive layout and accessibility</small></div></footer>
+    <button type="button" className={showTop ? 'to-top show' : 'to-top'} aria-label="Back to top" onClick={() => scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })}>
+      <ArrowUp size={20} />
+    </button>
   </>)
 }
