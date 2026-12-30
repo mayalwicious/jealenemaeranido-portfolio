@@ -92,6 +92,13 @@ export const achievements = [
     note: 'Presented and defended our web and mobile veterinary clinic management system.',
   },
   {
+    title: 'Capstone Defense Presentation',
+    org: 'FurEver Paw Care',
+    year: 'Capstone Defense',
+    image: 'images/achievements/capstonedefense.jpg',
+    note: 'Presenting the FurEver Paw Care web admin dashboard to the defense panel.',
+  },
+  {
     title: 'Capstone Team — Defense Day',
     org: 'FurEver Paw Care',
     year: 'Capstone Defense',
