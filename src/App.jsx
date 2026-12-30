@@ -544,7 +544,7 @@ export default function App() {
         <div className="two">
           <p className="lead">Building software taught me how many ways it can break. That is why quality assurance interests me.</p>
           <div>
-            <p>I study Information Technology at USTP Jasaan. Through academic projects I’ve developed web systems, designed mobile interfaces, researched, documented, and worked in teams.</p>
+            <p><strong>Hi, I am Jealene Mae Ranido.</strong> I study Information Technology at USTP Jasaan. Through academic projects I’ve developed web systems, designed mobile interfaces, researched, documented, and worked in teams.</p>
             <p>Leading our capstone meant writing code, debugging it, and explaining our decisions at defense. I’m detail-oriented, responsible, and still learning, and I want to grow in QA, testing, and development with people who care about quality.</p>
           </div>
         </div>
