@@ -69,7 +69,7 @@ export const experience = [
 // Add your achievement or certificate photos in /public/images/achievements/.
 // Example entry:
 // { title: 'Best Capstone Project', org: 'USTP Jasaan', year: '2026', image: 'images/achievements/capstone-award.jpg', note: 'Awarded during capstone defense.' }
-export const achievements = [
+export const deansList = [
   {
     title: "Dean's List — Third Honors",
     org: 'USTP Jasaan · 2nd Sem AY 2023–2024',
@@ -84,6 +84,23 @@ export const achievements = [
     image: 'images/achievements/deanslist3.jpg',
     note: 'Awarded for outstanding academic performance in the BSIT program.',
   },
+  {
+    title: "Dean's List — Third Honors (GPA 1.60)",
+    org: 'USTP Jasaan · AY 2025–2026',
+    year: 'June 2026',
+    image: 'images/achievements/deanslist.jpg',
+    note: 'Recognized for both 1st and 2nd Semester, awarded June 11, 2026.',
+  },
+  {
+    title: 'Certificates of Recognition — Third Honors',
+    org: 'USTP Jasaan · AY 2025–2026',
+    year: 'June 2026',
+    image: 'images/achievements/deanslist1.jpg',
+    note: 'Consecutive 1st and 2nd Semester Dean’s List awards (GPA 1.60).',
+  },
+]
+
+export const achievements = [
   {
     title: 'Values Formation — Certificate of Attendance',
     org: 'USTP Jasaan · Office of Student Affairs',
@@ -111,20 +128,6 @@ export const achievements = [
     year: 'May 2026',
     image: 'images/achievements/certs1.jpg',
     note: 'Published Vol. 6, Issue 5 (ISSN: 0976-7797, Impact Factor 5.183) for our FurEver Paw Care research paper.',
-  },
-  {
-    title: "Dean's List — Third Honors (GPA 1.60)",
-    org: 'USTP Jasaan · AY 2025–2026',
-    year: 'June 2026',
-    image: 'images/achievements/deanslist.jpg',
-    note: 'Recognized for both 1st and 2nd Semester, awarded June 11, 2026.',
-  },
-  {
-    title: 'Certificates of Recognition — Third Honors',
-    org: 'USTP Jasaan · AY 2025–2026',
-    year: 'June 2026',
-    image: 'images/achievements/deanslist1.jpg',
-    note: 'Consecutive 1st and 2nd Semester Dean’s List awards (GPA 1.60).',
   },
   {
     title: 'Capstone Defense Presentation',

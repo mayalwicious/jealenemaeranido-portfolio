@@ -492,3 +492,5 @@ button,a{-webkit-tap-highlight-color:transparent}
   .phone-notch{top:16px;width:64px;height:15px}
   .phone-bar{bottom:16px;width:74px}
 }
+.gallery-sub{color:var(--muted);max-width:44em;margin:-18px 0 28px}
+@media(max-width:820px){.gallery-sub{margin:-10px 0 20px}}

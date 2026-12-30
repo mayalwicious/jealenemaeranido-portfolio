@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass } from 'lucide-react'
-import { profile as p, skills, learning, features, myRole, experience, achievements, publication as pub } from './data.js'
+import { profile as p, skills, learning, features, myRole, experience, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
@@ -363,14 +363,15 @@ function Research() {
   )
 }
 
-function Achievements() {
+function PhotoGallery({ id, title, subtitle, items, label }) {
   const [zoom, setZoom] = useState(null)
-  if (!achievements.length) return null
-  const imgs = achievements.map(a => a.image).filter(Boolean)
+  if (!items.length) return null
+  const imgs = items.map(a => a.image).filter(Boolean)
   return (
-    <Section id="achievements" title="Achievements & certificates">
+    <Section id={id} title={title}>
+      {subtitle && <p className="gallery-sub">{subtitle}</p>}
       <div className="achieve-grid">
-        {achievements.map((a, i) => (
+        {items.map((a, i) => (
           <figure key={a.title + i} className="achieve-card tilt-card" onPointerMove={e => tiltMove(e, 4)} onPointerLeave={tiltLeave}>
             {a.image && (
               <button type="button" className="achieve-img" onClick={() => setZoom(imgs.indexOf(a.image))} aria-label={'Enlarge ' + a.title}>
@@ -385,7 +386,7 @@ function Achievements() {
           </figure>
         ))}
       </div>
-      {zoom !== null && imgs.length > 0 && <Lightbox list={imgs} n={zoom} setN={setZoom} label="Achievement" onClose={() => setZoom(null)} />}
+      {zoom !== null && imgs.length > 0 && <Lightbox list={imgs} n={zoom} setN={setZoom} label={label} onClose={() => setZoom(null)} />}
     </Section>
   )
 }
@@ -566,7 +567,19 @@ export default function App() {
         <h3>Bachelor of Science in Information Technology</h3>
         <p>University of Science and Technology of Southern Philippines (USTP), Jasaan Campus<br />Expected graduation: 2027</p>
       </Section>
-      <Achievements />
+      <PhotoGallery
+        id="deans-list"
+        title="Dean's List Awards"
+        subtitle="Consistently recognized for academic excellence at USTP Jasaan Campus — Bachelor of Science in Information Technology."
+        items={deansList}
+        label="Dean's List award"
+      />
+      <PhotoGallery
+        id="achievements"
+        title="Certificates & Capstone Milestones"
+        items={achievements}
+        label="Certificate or milestone"
+      />
       <Section id="interests" title="Career interests">
         <ul className="interests">{['Quality Assurance Engineering', 'Software Testing', 'Web Development', 'UI/UX Design', 'Software Quality and Improvement'].map(i => <li key={i}>{i}</li>)}</ul>
       </Section>
