@@ -144,6 +144,13 @@ export const achievements = [
     note: 'Published Vol. 6, Issue 5 (ISSN: 0976-7797, Impact Factor 5.183) for our FurEver Paw Care research paper.',
   },
   {
+    title: 'Mental Health Forum — Certificate of Attendance',
+    org: 'USTP Jasaan · Office of Student Affairs',
+    year: 'November 2026',
+    image: 'images/achievements/certs4.jpg',
+    note: 'Theme: “Lived Experiences Heard: Real Voices, Real Change.”',
+  },
+  {
     title: 'Capstone Defense Presentation',
     org: 'USTP Jasaan · FurEver Paw Care',
     year: '2026',
