@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone } from 'lucide-react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon } from 'lucide-react'
 import { profile as p, skills, features, myRole, experience, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
@@ -227,7 +227,16 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light'
+    return localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })
   const bar = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   // Scroll progress bar and header shadow
   useEffect(() => {
@@ -271,7 +280,12 @@ export default function App() {
     <div className="progress" ref={bar} aria-hidden="true" />
     <header className={scrolled ? 'scrolled' : ''}><div className="wrap">
       <a className="logo" href="#top">Jealene Ranido</a>
-      <button className="toggle" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <div className="head-controls">
+        <button className="theme-btn" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button className="toggle" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      </div>
       <nav className={menu ? 'open' : ''}>{nav.map(n => <a key={n} href={'#' + n.toLowerCase()} className={active === n.toLowerCase() ? 'active' : ''} aria-current={active === n.toLowerCase() ? 'true' : undefined} onClick={() => setMenu(false)}>{n}</a>)}</nav>
     </div></header>
     <main id="top">
@@ -323,6 +337,6 @@ export default function App() {
         </div>
       </Section>
     </main>
-    <footer><div className="wrap">{p.name}, aspiring QA Engineer and IT student<br />© {new Date().getFullYear()} All rights reserved.</div></footer>
+    <footer><div className="wrap">{p.name}, IT student and aspiring QA Engineer<br />© {new Date().getFullYear()} All rights reserved.<small className="footer-note">Built with React &amp; Vite · Tested for responsive layout and accessibility</small></div></footer>
   </>)
 }
