@@ -463,13 +463,16 @@ export default function App() {
     localStorage.setItem('theme-v2', theme)
   }, [theme])
 
-  // Scroll progress bar and header shadow
+  // Scroll progress bar, header shadow, back-to-top, and subtle hero parallax
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`
       setScrolled(scrollY > 10)
       setShowTop(scrollY > 400)
+      if (!reduced()) {
+        document.documentElement.style.setProperty('--scroll', `${Math.min(scrollY, 900)}px`)
+      }
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
@@ -483,16 +486,40 @@ export default function App() {
     return () => io.disconnect()
   }, [])
 
-  // Fade content up every time it scrolls into view (up or down)
+  // Clearly visible scroll-reveal animation (replays every scroll up or down)
   useEffect(() => {
     if (reduced()) return
-    const els = document.querySelectorAll('main section .wrap > :not(dl):not(.interests), main dl > div, .interests li')
+    const selectors = [
+      'main section h2',
+      'main section .gallery-sub',
+      'main section .two > *',
+      'main dl > div',
+      '.learning',
+      '.learning-grid li',
+      '.portals .portal',
+      '.explorer',
+      '.arch',
+      '.demo-video',
+      '.paper',
+      'main article',
+      '.achieve-card',
+      '.interests li',
+      '.contact > *',
+      'main form',
+    ]
+    const els = document.querySelectorAll(selectors.join(', '))
     const io = new IntersectionObserver(es => es.forEach(e => {
       e.target.classList.toggle('in', e.isIntersecting)
-    }), { threshold: 0.02, rootMargin: '0px 0px -2% 0px' })
-    els.forEach(el => {
-      el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 4))
+    }), { threshold: 0.05, rootMargin: '0px 0px -3% 0px' })
+    els.forEach((el, idx) => {
+      const sibIndex = el.parentElement ? [...el.parentElement.children].indexOf(el) : idx
+      el.style.setProperty('--d', Math.min(sibIndex, 5))
       el.classList.add('reveal')
+      if (el.matches('main dl > div, main article')) {
+        el.classList.add(sibIndex % 2 === 0 ? 'reveal-left' : 'reveal-right')
+      } else if (el.matches('.achieve-card, .learning-grid li, .portals .portal')) {
+        el.classList.add('reveal-zoom')
+      }
       io.observe(el)
     })
     return () => io.disconnect()
