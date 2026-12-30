@@ -30,6 +30,98 @@ function Typer() {
   )
 }
 
+// Subtle drifting constellation particle network (matches light/dark theme)
+function ConstellationBg({ theme }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (reduced()) return
+    const canvas = ref.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    let w = 0, h = 0, raf
+    const pts = []
+    const resize = () => {
+      w = canvas.width = innerWidth
+      h = canvas.height = innerHeight
+      const count = w < 700 ? 24 : 44
+      pts.length = 0
+      for (let i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1.1,
+        })
+      }
+    }
+    resize()
+    addEventListener('resize', resize, { passive: true })
+    const dark = theme === 'dark'
+    const dotColor = dark ? 'rgba(240,138,176,0.48)' : 'rgba(156,58,92,0.22)'
+    const lineRgb = dark ? '240,138,176' : '156,58,92'
+    const maxDist = 145
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h)
+      ctx.fillStyle = dotColor
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]
+        a.x += a.vx; a.y += a.vy
+        if (a.x < -10) a.x = w + 10
+        if (a.x > w + 10) a.x = -10
+        if (a.y < -10) a.y = h + 10
+        if (a.y > h + 10) a.y = -10
+        ctx.beginPath()
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
+        ctx.fill()
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j]
+          const dx = a.x - b.x, dy = a.y - b.y
+          const d = Math.hypot(dx, dy)
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * (dark ? 0.2 : 0.12)
+            ctx.strokeStyle = `rgba(${lineRgb},${alpha.toFixed(3)})`
+            ctx.lineWidth = 1
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(b.x, b.y)
+            ctx.stroke()
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => {
+      cancelAnimationFrame(raf)
+      removeEventListener('resize', resize)
+    }
+  }, [theme])
+  return <canvas className="constellation" ref={ref} aria-hidden="true" />
+}
+
+// Smooth 3D perspective tilt + holographic glare for cards & hero portrait
+function tiltMove(e, max = 7) {
+  if (reduced() || !matchMedia('(pointer: fine)').matches) return
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const px = (e.clientX - r.left) / r.width
+  const py = (e.clientY - r.top) / r.height
+  const rx = (0.5 - py) * max * 2
+  const ry = (px - 0.5) * max * 2
+  el.style.setProperty('--rx', `${rx.toFixed(2)}deg`)
+  el.style.setProperty('--ry', `${ry.toFixed(2)}deg`)
+  el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`)
+  el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`)
+  el.classList.add('tilting')
+}
+function tiltLeave(e) {
+  const el = e.currentTarget
+  el.classList.remove('tilting')
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+}
+
 // Subtle cursor spotlight + trailing ring (desktop & motion-enabled only)
 function CursorEffect() {
   const glow = useRef(null)
@@ -155,11 +247,12 @@ function Project() {
     setN(0)
   }
   return (
-    <Section id="project" title="FurEver Paw Care" className="dark">
+    <Section id="project" title="FurEver Paw Care" className="dark project-bg">
+      <div className="ambient-orbs" aria-hidden="true"><span /><span /></div>
       <p className="lead">A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine, and SMS Integration.</p>
       <p>Our team’s capstone for Balingasag Dog and Cat Pet’s Clinic in Misamis Oriental, built with two dedicated portals to improve clinic operations and give pet owners convenient access to veterinary services.</p>
       <div className="portals">
-        <button type="button" className="portal" aria-pressed={portalFilter === 'web'} onClick={() => pickPortal('web')}>
+        <button type="button" className="portal tilt-card" onPointerMove={e => tiltMove(e, 4)} onPointerLeave={tiltLeave} aria-pressed={portalFilter === 'web'} onClick={() => pickPortal('web')}>
           <Monitor aria-hidden="true" />
           <div>
             <h3>Web · Admin Portal</h3>
@@ -167,7 +260,7 @@ function Project() {
             <span className="portal-action">{portalFilter === 'web' ? 'Showing Web features · Click to show all' : 'Show Web features →'}</span>
           </div>
         </button>
-        <button type="button" className="portal" aria-pressed={portalFilter === 'mobile'} onClick={() => pickPortal('mobile')}>
+        <button type="button" className="portal tilt-card" onPointerMove={e => tiltMove(e, 4)} onPointerLeave={tiltLeave} aria-pressed={portalFilter === 'mobile'} onClick={() => pickPortal('mobile')}>
           <Smartphone aria-hidden="true" />
           <div>
             <h3>Mobile App · User Portal</h3>
@@ -252,7 +345,7 @@ function Research() {
   }
   return (
     <Section id="research" title="Published research">
-      <div className="paper">
+      <div className="paper tilt-card" onPointerMove={e => tiltMove(e, 3.5)} onPointerLeave={tiltLeave}>
         <FileText className="paper-icon" aria-hidden="true" />
         <div>
           {(pub.venue || pub.year) && <p className="venue">{[pub.venue, pub.year].filter(Boolean).join(' · ')}</p>}
@@ -382,6 +475,7 @@ export default function App() {
   }, [])
 
   return (<>
+    <ConstellationBg theme={theme} />
     <CursorEffect />
     <div className="progress" ref={bar} aria-hidden="true" />
     <header className={scrolled ? 'scrolled' : ''}><div className="wrap">
@@ -414,7 +508,13 @@ export default function App() {
             </div>
           </div>
         </div>
-        <div className="side"><Shot src={p.photo} label={'Photo of ' + p.name} className="portrait" /><TestRun /></div>
+        <div className="side">
+          <div className="portrait-wrap" onPointerMove={e => tiltMove(e, 8)} onPointerLeave={tiltLeave}>
+            <Shot src={p.photo} label={'Photo of ' + p.name} className="portrait" />
+            <div className="holo-glare" aria-hidden="true" />
+          </div>
+          <TestRun />
+        </div>
       </div>
       <Section id="about" title="About me">
         <div className="two">
@@ -430,7 +530,7 @@ export default function App() {
         <div className="learning">
           <div className="learning-head"><Compass size={18} aria-hidden="true" /><h3>Currently learning &amp; roadmap</h3></div>
           <ul className="learning-grid">
-            {learning.map(([topic, note]) => <li key={topic}><strong>{topic}</strong><span>{note}</span></li>)}
+            {learning.map(([topic, note]) => <li key={topic} className="tilt-card" onPointerMove={e => tiltMove(e, 6)} onPointerLeave={tiltLeave}><strong>{topic}</strong><span>{note}</span></li>)}
           </ul>
         </div>
       </Section>
