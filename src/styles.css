@@ -263,3 +263,13 @@ nav a.active{color:var(--rose)}
   .actions .btn{flex:1 1 auto;text-align:center;justify-content:center}
   .actions .icon-btn{flex:none}
 }
+
+/* ---------- Copy email button ---------- */
+.email-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.email-row>a{display:flex;align-items:center;gap:12px}
+.email-row>a:hover{color:var(--rose)}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:30px;border:1.5px solid var(--line);background:transparent;color:var(--navy);font:600 .84rem Figtree,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.copy-btn:hover{background:var(--blush);border-color:var(--rose);transform:translateY(-1px)}
+.copy-btn.copied{background:#23735a;border-color:#23735a;color:#fff}
+[data-theme=dark] .copy-btn:hover{background:#2a2035;border-color:var(--rose)}
+[data-theme=dark] .copy-btn.copied{background:#2e9574;border-color:#2e9574;color:#fff}

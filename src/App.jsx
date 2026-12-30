@@ -195,6 +195,34 @@ function Research() {
   )
 }
 
+function CopyEmail({ email }) {
+  const [copied, setCopied] = useState(false)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      const t = document.createElement('textarea')
+      t.value = email
+      document.body.appendChild(t)
+      t.select()
+      document.execCommand('copy')
+      t.remove()
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <div className="email-row">
+      <a href={'mailto:' + email}><Mail />{email}</a>
+      <button type="button" className={copied ? 'copy-btn copied' : 'copy-btn'} onClick={copy} aria-label="Copy email address">
+        {copied ? <Check size={14} /> : <Copy size={14} />}
+        <span>{copied ? 'Copied!' : 'Copy'}</span>
+      </button>
+      <span role="status" className="sr">{copied ? 'Email copied to clipboard' : ''}</span>
+    </div>
+  )
+}
+
 function ContactForm() {
   const [status, setStatus] = useState('')
   async function send(e) {
@@ -327,7 +355,7 @@ export default function App() {
       <Section id="contact" title="Let’s talk about your OJT opening">
         <div className="two">
           <div className="contact">
-            <a href={'mailto:' + p.email}><Mail />{p.email}</a>
+            <CopyEmail email={p.email} />
             <a href={'tel:' + p.phone.replace(/\s/g, '')}><Phone />{p.phone}</a>
             <span><MapPin />Philippines</span>
             {p.linkedin && <a href={p.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn profile</a>}
