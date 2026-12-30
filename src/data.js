@@ -3,7 +3,7 @@ export const profile = {
   name: 'Jealene Mae Ranido',
   email: 'jealeneranido28@gmail.com',
   phone: '+63 935 971 8924',
-  photo: '',
+  photo: 'images/jealenemaeranido-id-pic.png',
   github: 'https://github.com/mayalwicious',
   linkedin: 'https://www.linkedin.com/in/jealene-mae-ranido-19034443b/',
   repo: '',          // FurEver Paw Care repository
