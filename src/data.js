@@ -8,6 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/jealene-mae-ranido-19034443b/',
   repo: '',          // FurEver Paw Care repository
   demo: '',          // FurEver Paw Care live website, full https:// link
+  demoVideo: '',     // local MP4 like 'videos/furever-demo.mp4' OR a YouTube/Loom link
   resume: '',        // put your PDF in /public and write the file name, e.g. 'Jealene-Ranido-Resume.pdf'
   formEndpoint: '',  // e.g. your Formspree URL
 }
@@ -18,6 +19,13 @@ export const skills = [
   ['Backend and data', ['Node.js', 'Express.js', 'MySQL (refreshing and strengthening)']],
   ['Design and collaboration', ['Figma', 'UI/UX design', 'GitHub', 'Visual Studio Code']],
   ['Communication', ['System documentation', 'Technical research']],
+]
+
+export const learning = [
+  ['Playwright / Cypress', 'Automated end-to-end UI testing'],
+  ['SQL joins & indexing', 'Refreshing and strengthening MySQL queries'],
+  ['Postman test scripts', 'Writing API assertions and collections'],
+  ['ISTQB fundamentals', 'Structured test design and bug reporting'],
 ]
 
 export const features = [

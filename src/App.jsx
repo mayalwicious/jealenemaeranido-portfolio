@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download } from 'lucide-react'
-import { profile as p, skills, features, myRole, experience, publication as pub } from './data.js'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, Video, Compass } from 'lucide-react'
+import { profile as p, skills, learning, features, myRole, experience, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
@@ -154,6 +154,35 @@ function Project() {
         </div>
       </div>
       {zoom && list.length > 0 && <Lightbox list={list} n={n} setN={setN} label={title} onClose={() => setZoom(false)} />}
+      <div className="arch">
+        <h3>System architecture &amp; tech flow</h3>
+        <div className="arch-flow">
+          <div className="arch-col">
+            <div className="arch-node"><Monitor size={18} aria-hidden="true" /><div><strong>Web Admin Portal</strong><span>React</span></div></div>
+            <div className="arch-node"><Smartphone size={18} aria-hidden="true" /><div><strong>Mobile User Portal</strong><span>Expo Go</span></div></div>
+          </div>
+          <div className="arch-arrow" aria-hidden="true"><ArrowRight size={20} /><span>REST API</span></div>
+          <div className="arch-node arch-core"><Server size={18} aria-hidden="true" /><div><strong>Backend Server</strong><span>Node.js · Express.js</span></div></div>
+          <div className="arch-arrow" aria-hidden="true"><ArrowRight size={20} /><span>Queries / Alerts</span></div>
+          <div className="arch-col">
+            <div className="arch-node"><Database size={18} aria-hidden="true" /><div><strong>MySQL Database</strong><span>Records, appointments &amp; stock</span></div></div>
+            <div className="arch-node"><MessageSquare size={18} aria-hidden="true" /><div><strong>SMS API</strong><span>Automated text reminders</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div className="demo-video">
+        <div className="demo-video-head"><Video size={18} aria-hidden="true" /><h3>System demo video</h3></div>
+        {p.demoVideo ? (
+          /^https?:\/\//.test(p.demoVideo)
+            ? <p><a className="btn live" href={p.demoVideo} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Watch demo video</a></p>
+            : <video controls preload="metadata" src={p.demoVideo}>Your browser does not support video playback.</video>
+        ) : (
+          <div className="demo-placeholder">
+            <Play size={22} aria-hidden="true" />
+            <p><strong>Demo video coming soon</strong><span>Walkthrough of both the Web Admin Portal and Mobile User Portal.</span></p>
+          </div>
+        )}
+      </div>
       <ul className="tags">{['React', 'Node.js', 'Express.js', 'MySQL', 'JavaScript', 'Expo Go', 'Figma', 'SMS API'].map(t => <li key={t}>{t}</li>)}</ul>
       <div className="actions">
         <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide my role' : 'View my role'}</button>
@@ -342,6 +371,12 @@ export default function App() {
       </Section>
       <Section id="skills" title="Technical skills">
         <dl>{skills.map(([g, list]) => <div key={g}><dt>{g}</dt><dd><ul className="tags">{list.map(s => <li key={s}>{s}</li>)}</ul></dd></div>)}</dl>
+        <div className="learning">
+          <div className="learning-head"><Compass size={18} aria-hidden="true" /><h3>Currently learning &amp; roadmap</h3></div>
+          <ul className="learning-grid">
+            {learning.map(([topic, note]) => <li key={topic}><strong>{topic}</strong><span>{note}</span></li>)}
+          </ul>
+        </div>
       </Section>
       <Project />
       <Research />

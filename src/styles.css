@@ -296,3 +296,56 @@ nav a.active{color:var(--rose)}
   .explorer .shot{max-width:420px;border:1px solid #ddd}
   a{text-decoration:none!important;color:#111!important}
 }
+
+/* ---------- Architecture diagram, demo video & learning roadmap ---------- */
+.arch{margin:32px 0 22px;padding:24px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1c}
+.arch h3{font-size:1.15rem;margin-bottom:18px;color:var(--blush)}
+.arch-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center}
+.arch-col{display:grid;gap:12px}
+.arch-node{display:flex;gap:12px;align-items:center;padding:13px 15px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff22}
+.arch-node svg{flex:none;color:var(--blush)}
+.arch-node strong{display:block;font-size:.96rem;line-height:1.25}
+.arch-node span{display:block;font-size:.82rem;color:#d6d9e8}
+.arch-core{border-color:var(--blush);background:#f5d5da18}
+.arch-arrow{display:grid;justify-items:center;gap:4px;color:var(--blush);font-size:.76rem;font-weight:600;white-space:nowrap}
+
+.demo-video{margin:0 0 26px;padding:20px 24px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1c}
+.demo-video-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--blush)}
+.demo-video-head h3{font-size:1.1rem;color:inherit}
+.demo-video video{width:100%;max-height:480px;border-radius:10px;background:#0b0f20}
+.demo-placeholder{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:10px;border:1.5px dashed #ffffff33;background:#ffffff08;color:#e6e8f0}
+.demo-placeholder svg{flex:none;color:var(--blush)}
+.demo-placeholder strong{display:block;color:#fff}
+.demo-placeholder span{display:block;font-size:.88rem;color:#d6d9e8}
+
+.learning{margin-top:36px;padding:24px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.learning-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--rose)}
+.learning-head h3{font-size:1.15rem;color:var(--navy)}
+.learning-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.learning-grid li{padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--cream)}
+.learning-grid strong{display:block;font-size:.95rem;margin-bottom:4px;color:var(--navy)}
+.learning-grid span{display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+
+[data-theme=dark] .learning{background:#191f38;border-color:var(--line)}
+[data-theme=dark] .learning-grid li{background:#111528;border-color:var(--line)}
+[data-theme=dark] .arch h3,[data-theme=dark] .arch-node svg,[data-theme=dark] .arch-arrow,[data-theme=dark] .demo-video-head,[data-theme=dark] .demo-placeholder svg{color:var(--rose)}
+[data-theme=dark] .arch-core{border-color:var(--rose);background:#f08ab018}
+
+@media(max-width:820px){
+  .arch{padding:18px}
+  .arch-flow{grid-template-columns:1fr;gap:10px}
+  .arch-arrow{grid-auto-flow:column;justify-content:center;gap:6px;padding:2px 0}
+  .arch-arrow svg{transform:rotate(90deg)}
+  .demo-video{padding:18px}
+  .learning{padding:18px}
+  .learning-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .learning-grid{grid-template-columns:1fr}
+}
+@media print{
+  .arch,.learning{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .arch-node{background:#fff!important;border-color:#ccc!important}
+  .arch-node span,.learning-grid span{color:#444!important}
+  .demo-video{display:none!important}
+}
