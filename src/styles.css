@@ -421,3 +421,4 @@ header{background:#fcf8f5e0;backdrop-filter:blur(12px);-webkit-backdrop-filter:b
   .portrait-wrap,.tilt-card{transform:none!important}
 }
 @media print{.constellation,.ambient-orbs,.holo-glare{display:none!important}}
+.reveal.in.tilting{transition:transform .08s linear,opacity .2s ease!important;transition-delay:0s!important}

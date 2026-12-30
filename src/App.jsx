@@ -455,17 +455,13 @@ export default function App() {
     return () => io.disconnect()
   }, [])
 
-  // Fade content up as it scrolls into view
+  // Fade content up every time it scrolls into view (up or down)
   useEffect(() => {
     if (reduced()) return
     const els = document.querySelectorAll('main section .wrap > :not(dl):not(.interests), main dl > div, .interests li')
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return
-      const el = e.target
-      el.classList.add('in')
-      io.unobserve(el)
-      setTimeout(() => el.classList.remove('reveal', 'in'), 1400) // hand hover effects back
-    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+      e.target.classList.toggle('in', e.isIntersecting)
+    }), { threshold: 0.08, rootMargin: '0px 0px -4% 0px' })
     els.forEach(el => {
       el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 4))
       el.classList.add('reveal')
