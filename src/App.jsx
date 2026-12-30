@@ -30,6 +30,52 @@ function Typer() {
   )
 }
 
+// Subtle cursor spotlight + trailing ring (desktop & motion-enabled only)
+function CursorEffect() {
+  const glow = useRef(null)
+  const ring = useRef(null)
+  useEffect(() => {
+    if (reduced() || !matchMedia('(pointer: fine)').matches) return
+    let mx = -200, my = -200, rx = -200, ry = -200, raf
+    const onMove = e => {
+      mx = e.clientX; my = e.clientY
+      if (glow.current) {
+        glow.current.style.opacity = '1'
+        glow.current.style.transform = `translate3d(${mx - 180}px, ${my - 180}px, 0)`
+      }
+      if (ring.current) ring.current.style.opacity = '1'
+    }
+    const onOver = e => {
+      if (!ring.current) return
+      ring.current.classList.toggle('hover', Boolean(e.target.closest('a, button, input, textarea, [role="button"]')))
+    }
+    const onLeave = () => {
+      if (glow.current) glow.current.style.opacity = '0'
+      if (ring.current) ring.current.style.opacity = '0'
+    }
+    const tick = () => {
+      rx += (mx - rx) * 0.16
+      ry += (my - ry) * 0.16
+      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
+      raf = requestAnimationFrame(tick)
+    }
+    addEventListener('pointermove', onMove, { passive: true })
+    addEventListener('pointerover', onOver, { passive: true })
+    document.addEventListener('mouseleave', onLeave)
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      removeEventListener('pointermove', onMove)
+      removeEventListener('pointerover', onOver)
+      document.removeEventListener('mouseleave', onLeave)
+    }
+  }, [])
+  return (<>
+    <div className="cursor-glow" ref={glow} aria-hidden="true" />
+    <div className="cursor-ring" ref={ring} aria-hidden="true" />
+  </>)
+}
+
 const Shot = ({ src, label, className = '', onZoom }) => (
   <div className={'shot ' + className}>
     {src
@@ -336,6 +382,7 @@ export default function App() {
   }, [])
 
   return (<>
+    <CursorEffect />
     <div className="progress" ref={bar} aria-hidden="true" />
     <header className={scrolled ? 'scrolled' : ''}><div className="wrap">
       <a className="logo" href="#top">Jealene Ranido</a>
