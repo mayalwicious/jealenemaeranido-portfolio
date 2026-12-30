@@ -42,13 +42,13 @@ export const features = [
 
 // Your published capstone paper. Fill in what you have; empty fields are hidden.
 export const publication = {
-  title: 'A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine, and SMS Integration',
-  authors: ['Jealene Mae Ranido'], // add your co-authors in the order they appear in the paper
+  title: 'A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine and SMS Integration',
+  authors: ['Jealene Mae H. Ranido', 'Alexis Kate N. Pensona', 'Kirk Y. Aclo', 'Ella Mae P. Cayanong'],
   venue: 'Cognizance Journal of Multidisciplinary Studies (Vol. 6, Issue 5, ISSN: 0976-7797)',
   year: '2026',
   link: 'https://www.academia.edu/167597174/A_Web_and_Mobile_Based_Veterinary_Clinic_Management_System_with_Pet_Monitoring_Real_Time_Telemedicine_and_SMS_Integration',
-  doi: '',       // e.g. '10.1234/abcd.5678' (without https://doi.org/)
-  summary: '',   // 1-3 sentences from your abstract, in plain words
+  doi: '10.47760/cognizance.2026.v06i05.011',
+  summary: 'Proposes a web and mobile veterinary clinic management system for Balingasag Dog and Cat Pet’s Clinic, combining electronic health records, automated appointment scheduling, inventory management, pet monitoring, real-time telemedicine, and SMS notifications. Developed using Agile methodology and evaluated with the ISO/IEC 25010 software quality model.',
 }
 
 export const myRole = [

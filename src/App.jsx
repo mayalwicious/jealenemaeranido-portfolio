@@ -350,7 +350,7 @@ function Research() {
         <div>
           {(pub.venue || pub.year) && <p className="venue">{[pub.venue, pub.year].filter(Boolean).join(' · ')}</p>}
           <h3>{pub.title}</h3>
-          <p className="authors">{pub.authors.map((a, i) => <span key={a}>{i > 0 && ', '}{a === p.name ? <strong>{a}</strong> : a}</span>)}</p>
+          <p className="authors">{pub.authors.map((a, i) => <span key={a}>{i > 0 && ', '}{a.includes('Jealene') ? <strong>{a}</strong> : a}</span>)}</p>
           {pub.summary && <p>{pub.summary}</p>}
           <div className="actions">
             {url && <a className="btn" href={url} target="_blank" rel="noreferrer">Read the paper</a>}
