@@ -488,7 +488,7 @@ export default function App() {
     const els = document.querySelectorAll('main section .wrap > :not(dl):not(.interests), main dl > div, .interests li')
     const io = new IntersectionObserver(es => es.forEach(e => {
       e.target.classList.toggle('in', e.isIntersecting)
-    }), { threshold: 0.08, rootMargin: '0px 0px -4% 0px' })
+    }), { threshold: 0.02, rootMargin: '0px 0px -2% 0px' })
     els.forEach(el => {
       el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 4))
       el.classList.add('reveal')
