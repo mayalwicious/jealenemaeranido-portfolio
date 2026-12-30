@@ -503,7 +503,7 @@ export default function App() {
     <CursorEffect />
     <div className="progress" ref={bar} aria-hidden="true" />
     <header className={scrolled ? 'scrolled' : ''}><div className="wrap">
-      <a className="logo" href="#top">Jealene Ranido</a>
+      <a className="logo" href="#top">{p.name}</a>
       <div className="head-controls">
         <button className="theme-btn" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
