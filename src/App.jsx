@@ -486,42 +486,39 @@ export default function App() {
     return () => io.disconnect()
   }, [])
 
-  // Clearly visible scroll-reveal animation (replays every scroll up or down)
+  // Give each section its own unique scroll animation (replays every scroll up or down)
   useEffect(() => {
     if (reduced()) return
-    const selectors = [
-      'main section h2',
-      'main section .gallery-sub',
-      'main section .two > *',
-      'main dl > div',
-      '.learning',
-      '.learning-grid li',
-      '.portals .portal',
-      '.explorer',
-      '.arch',
-      '.demo-video',
-      '.paper',
-      'main article',
-      '.achieve-card',
-      '.interests li',
-      '.contact > *',
-      'main form',
-    ]
-    const els = document.querySelectorAll(selectors.join(', '))
+    const assign = (selector, cls) => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : i
+        el.style.setProperty('--d', Math.min(sib, 5))
+        el.classList.add('reveal', typeof cls === 'function' ? cls(sib) : cls)
+      })
+    }
+
+    assign('main section h2', 'reveal-blur')
+    assign('main section .gallery-sub', 'reveal-up')
+    assign('#about .two > *', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#skills dl > div', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#skills .learning', 'reveal-up')
+    assign('#skills .learning-grid li', 'reveal-flip-x')
+    assign('#project .portals .portal', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#project .explorer', 'reveal-zoom')
+    assign('#project .arch, #project .demo-video', 'reveal-flip-x')
+    assign('#research .paper', 'reveal-blur')
+    assign('#experience article', 'reveal-diagonal')
+    assign('#education h3, #education p', 'reveal-pop')
+    assign('#deans-list .achieve-card', 'reveal-flip-y')
+    assign('#achievements .achieve-card', i => (i % 2 === 0 ? 'reveal-tilt-l' : 'reveal-tilt-r'))
+    assign('#interests .interests li', 'reveal-sweep')
+    assign('#contact .two > *', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+
+    const els = document.querySelectorAll('.reveal')
     const io = new IntersectionObserver(es => es.forEach(e => {
       e.target.classList.toggle('in', e.isIntersecting)
     }), { threshold: 0.05, rootMargin: '0px 0px -3% 0px' })
-    els.forEach((el, idx) => {
-      const sibIndex = el.parentElement ? [...el.parentElement.children].indexOf(el) : idx
-      el.style.setProperty('--d', Math.min(sibIndex, 5))
-      el.classList.add('reveal')
-      if (el.matches('main dl > div, main article')) {
-        el.classList.add(sibIndex % 2 === 0 ? 'reveal-left' : 'reveal-right')
-      } else if (el.matches('.achieve-card, .learning-grid li, .portals .portal')) {
-        el.classList.add('reveal-zoom')
-      }
-      io.observe(el)
-    })
+    els.forEach(el => io.observe(el))
     return () => io.disconnect()
   }, [])
 
