@@ -65,3 +65,8 @@ export const experience = [
   ['QA assessment activities', 'Testing practice', 'Worked with test scenarios and tested a product purchasing workflow.'],
   ['Academic development work', 'University projects', 'Built web-based information systems, designed mobile interfaces, worked with APIs, and wrote technical documentation as part of team projects.'],
 ]
+
+// Add your achievement or certificate photos in /public/images/achievements/.
+// Example entry:
+// { title: 'Best Capstone Project', org: 'USTP Jasaan', year: '2026', image: 'images/achievements/capstone-award.jpg', note: 'Awarded during capstone defense.' }
+export const achievements = []
