@@ -20,7 +20,7 @@ export const skills = [
 ]
 
 export const features = [
-  ['Clinic management', 'Daily veterinary clinic operations in the web admin portal.', ['images/furever/welcomescreen.png', 'images/furever/loginscreen.png'], 'Web · Admin portal'],
+  ['Clinic management', 'Daily veterinary clinic operations in the web admin portal.', ['images/web-portal/welcomescreen.png', 'images/web-portal/loginscreen.png'], 'Web · Admin portal'],
   ['Pet health records', 'Electronic records for each pet.', '', 'Web · Admin portal'],
   ['Appointments', 'Scheduling and managing clinic visits.', '', 'Web & Mobile'],
   ['Pet monitoring', 'Keeping track of a pet’s condition.', '', 'Web & Mobile'],
@@ -28,7 +28,7 @@ export const features = [
   ['SMS reminders', 'Notifications and reminders sent by text.', '', 'Web · Admin portal'],
   ['Inventory and products', 'Managing clinic stock and product listings.', '', 'Web · Admin portal'],
   ['Announcements and tutorials', 'Clinic updates and guides for pet owners.', '', 'Web & Mobile'],
-  ['Owner mobile app', 'Mobile user portal giving pet owners convenient access to veterinary services.', '', 'Mobile · User portal'],
+  ['Owner mobile app', 'Mobile user portal giving pet owners convenient access to veterinary services.', ['images/app-portal/welcomescreen-app.jpg', 'images/app-portal/loginscreen-app.jpg', 'images/app-portal/signup-screen.jpg'], 'Mobile · User portal'],
 ]
 
 // Your published capstone paper. Fill in what you have; empty fields are hidden.

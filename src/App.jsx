@@ -90,10 +90,15 @@ function Project() {
   const [zoom, setZoom] = useState(false)
   const visible = portalFilter === 'all'
     ? features
-    : features.filter(f => {
-        const tag = (f[3] || '').toLowerCase()
-        return portalFilter === 'web' ? tag.includes('web') : tag.includes('mobile')
-      })
+    : features
+        .filter(f => {
+          const tag = (f[3] || '').toLowerCase()
+          return portalFilter === 'web' ? tag.includes('web') : tag.includes('mobile')
+        })
+        .sort((a, b) => {
+          const first = portalFilter === 'mobile' ? 'mobile · user portal' : 'web · admin portal'
+          return ((b[3] || '').toLowerCase() === first) - ((a[3] || '').toLowerCase() === first)
+        })
   const safeActive = active < visible.length ? active : 0
   const [title, text, imgs, portal] = visible[safeActive]
   const list = [].concat(imgs || []).filter(Boolean) // one file name or a list of them
