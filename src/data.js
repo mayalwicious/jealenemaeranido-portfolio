@@ -102,6 +102,20 @@ export const deansList = [
 
 export const achievements = [
   {
+    title: 'Best in Project Proposal — Certificate of Recognition',
+    org: 'USTP Jasaan · NSTP',
+    year: 'June 2024',
+    image: 'images/achievements/nstp-best-proposal.jpg',
+    note: '“Implementing Community Needs Assessment through Collaborative Intervention Planning in Upper Jasaan.”',
+  },
+  {
+    title: 'Civic Welfare Training Service — Certificate of Completion',
+    org: 'USTP Jasaan · NSTP AY 2023–2024',
+    year: 'June 2024',
+    image: 'images/achievements/nstp-completion.jpg',
+    note: 'Successfully completed the National Service Training Program (CWTS), awarded June 20, 2024.',
+  },
+  {
     title: 'Values Formation — Certificate of Attendance',
     org: 'USTP Jasaan · Office of Student Affairs',
     year: 'October 2025',
