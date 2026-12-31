@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass } from 'lucide-react'
-import { profile as p, skills, learning, features, myRole, experience, deansList, achievements, publication as pub } from './data.js'
+import { profile as p, about, skills, learning, features, myRole, experience, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
@@ -499,7 +499,10 @@ export default function App() {
 
     assign('main section h2', 'reveal-blur')
     assign('main section .gallery-sub', 'reveal-up')
-    assign('#about .two > *', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#about .about-top > *', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#about .about-stats li', 'reveal-pop')
+    assign('#about .about-approach h3', 'reveal-up')
+    assign('#about .about-pillars li', 'reveal-up')
     assign('#skills dl > div', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
     assign('#skills .learning', 'reveal-up')
     assign('#skills .learning-grid li', 'reveal-flip-x')
@@ -565,12 +568,43 @@ export default function App() {
         </div>
       </div>
       <Section id="about" title="About me">
-        <div className="two">
-          <p className="lead">Building software taught me how many ways it can break. That is why quality assurance interests me.</p>
-          <div>
-            <p><strong>Hi, I am Jealene Mae Ranido.</strong> I study Information Technology at USTP Jasaan. Through academic projects I’ve developed web systems, designed mobile interfaces, researched, documented, and worked in teams.</p>
-            <p>Leading our capstone meant writing code, debugging it, and explaining our decisions at defense. I’m detail-oriented, responsible, and still learning, and I want to grow in QA, testing, and development with people who care about quality.</p>
+        <div className="about-top">
+          <div className="about-aside">
+            <blockquote className="about-quote">
+              <p className="lead">{about.quote}</p>
+            </blockquote>
+            <ul className="about-stats" aria-label="Academic and project highlights">
+              {about.highlights.map(h => (
+                <li key={h.label}>
+                  <strong>{h.value}</strong>
+                  <span>{h.label}</span>
+                  <small>{h.detail}</small>
+                </li>
+              ))}
+            </ul>
           </div>
+          <div className="about-story">
+            {about.paragraphs.map((text, i) => (
+              <p key={i}>{i === 0 && <><strong>{about.leadName}</strong> </>}{text}</p>
+            ))}
+            <ul className="about-facts" aria-label="Quick facts">
+              {about.facts.map(([k, v]) => (
+                <li key={k}><span>{k}</span><strong>{v}</strong></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="about-approach">
+          <h3>How I approach quality &amp; development</h3>
+          <ol className="about-pillars">
+            {about.pillars.map(item => (
+              <li key={item.num} className="tilt-card" onPointerMove={e => tiltMove(e, 5)} onPointerLeave={tiltLeave}>
+                <span className="pillar-num" aria-hidden="true">{item.num}</span>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
       <Section id="skills" title="Technical skills">

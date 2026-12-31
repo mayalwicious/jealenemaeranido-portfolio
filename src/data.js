@@ -13,6 +13,43 @@ export const profile = {
   formEndpoint: '',  // e.g. your Formspree URL
 }
 
+export const about = {
+  quote: 'Building software taught me how many ways it can break. That is why quality assurance interests me.',
+  leadName: 'Hi, I’m Jealene Mae Ranido.',
+  paragraphs: [
+    'I’m a fourth-year BSIT student at USTP Jasaan who enjoys turning ideas into dependable web and mobile applications — and making sure they hold up under real-world use.',
+    'As project leader and main programmer for our capstone (FurEver Paw Care), I worked across the full lifecycle: designing UI/UX in Figma, building React and Expo Go interfaces, wiring Express APIs and Supabase databases, debugging edge cases, and co-authoring our peer-reviewed paper evaluated under the ISO/IEC 25010 software quality model.',
+    'Building systems from scratch trained me to spot broken flows, unclear requirements, and subtle bugs early. Now I’m seeking a QA or IT OJT placement where I can pair a builder’s curiosity with a tester’s discipline.',
+  ],
+  highlights: [
+    { value: '4×', label: "Dean's Lister", detail: 'BSIT · USTP Jasaan' },
+    { value: '1st', label: 'Published Author', detail: 'ISO/IEC 25010 Study' },
+    { value: '2', label: 'Full-Stack Portals', detail: 'Web & Mobile Capstone' },
+  ],
+  facts: [
+    ['Program', 'BS Information Technology (Expected 2027)'],
+    ['Focus', 'QA Engineering, Software Testing & Web Dev'],
+    ['Availability', 'Open for QA / IT OJT placement'],
+  ],
+  pillars: [
+    {
+      num: '01',
+      title: 'Think like a user, trace like a developer',
+      text: 'Because I’ve built both UI and backend integrations, I don’t just notice when a flow breaks — I inspect requests in Postman, isolate root causes, and write clear reproduction steps.',
+    },
+    {
+      num: '02',
+      title: 'Grounded in quality standards',
+      text: 'From practicing structured test scenarios on purchase workflows to evaluating our capstone with ISO/IEC 25010, I treat quality as measurable across reliability, usability, and function.',
+    },
+    {
+      num: '03',
+      title: 'Clear documentation & ownership',
+      text: 'As capstone team lead and primary documentation contributor, I keep projects organized with readable specs, honest bug tracking, and steady follow-through from kickoff to defense.',
+    },
+  ],
+}
+
 export const skills = [
   ['Testing and quality', ['Software testing fundamentals', 'Postman', 'Debugging']],
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite']],
