@@ -3,7 +3,7 @@ import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, E
 import { profile as p, about, skills, learning, features, myRole, experience, education as edu, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
-const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
+const checks = ['Built a full-stack web and mobile capstone system', 'Led the team from UI/UX design to live defense', 'Published peer-reviewed research (ISO/IEC 25010)', 'Open to QA, web dev, software dev, or IT roles']
 
 const roles = ['IT Student', 'Aspiring QA Engineer', 'Web Developer']
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -249,7 +249,7 @@ function Project() {
   return (
     <Section id="project" title="FurEver Paw Care" className="dark project-bg">
       <div className="ambient-orbs" aria-hidden="true"><span /><span /></div>
-      <p className="lead">A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine, and SMS Integration.</p>
+      <p className="lead">A Web and Mobile-Based Veterinary Clinic Management System with Pet Monitoring, Real-Time Telemedicine and SMS Integration.</p>
       <p>Our team’s capstone for Balingasag Dog and Cat Pet’s Clinic in Misamis Oriental, built with two dedicated portals to improve clinic operations and give pet owners convenient access to veterinary services.</p>
       <div className="portals">
         <button type="button" className="portal tilt-card" onPointerMove={e => tiltMove(e, 4)} onPointerLeave={tiltLeave} aria-pressed={portalFilter === 'web'} onClick={() => pickPortal('web')}>
@@ -337,8 +337,9 @@ function Project() {
 
 function Research() {
   const [copied, setCopied] = useState(false)
-  const url = pub.link || (pub.doi && 'https://doi.org/' + pub.doi)
-  const citation = [pub.authors.join(', '), pub.year && `(${pub.year})`, pub.title + '.', pub.venue && pub.venue + '.', pub.doi ? 'https://doi.org/' + pub.doi : pub.link]
+  const doiUrl = pub.doi ? 'https://doi.org/' + pub.doi : ''
+  const url = pub.link || doiUrl
+  const citation = [pub.authors.join(', '), pub.year && `(${pub.year})`, pub.title + '.', pub.venue && pub.venue + '.', doiUrl || pub.link]
     .filter(Boolean).join(' ')
   async function copy() {
     try { await navigator.clipboard.writeText(citation); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch {}
@@ -351,9 +352,16 @@ function Research() {
           {(pub.venue || pub.year) && <p className="venue">{[pub.venue, pub.year].filter(Boolean).join(' · ')}</p>}
           <h3>{pub.title}</h3>
           <p className="authors">{pub.authors.map((a, i) => <span key={a}>{i > 0 && ', '}{a.includes('Jealene') ? <strong>{a}</strong> : a}</span>)}</p>
+          {pub.doi && (
+            <p className="paper-doi">
+              <span>DOI</span>
+              <a href={doiUrl} target="_blank" rel="noreferrer">{pub.doi} <ExternalLink size={14} aria-hidden="true" /></a>
+            </p>
+          )}
           {pub.summary && <p>{pub.summary}</p>}
           <div className="actions">
-            {url && <a className="btn" href={url} target="_blank" rel="noreferrer">Read the paper</a>}
+            {url && <a className="btn" href={url} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" /> Read publication</a>}
+            {pub.academiaLink && pub.academiaLink !== url && <a className="btn ghost" href={pub.academiaLink} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" /> Academia.edu</a>}
             <button className="btn ghost" onClick={copy}><Copy size={16} /> {copied ? 'Citation copied' : 'Copy citation'}</button>
           </div>
           <p role="status" className="sr">{copied ? 'Citation copied to clipboard' : ''}</p>
@@ -546,7 +554,7 @@ export default function App() {
         <div>
           <h1>{p.name}</h1>
           <Typer />
-          <p>I’m a fourth-year BSIT student who has built a system from design to debugging. Now I’m looking for an OJT where I can learn to test software well.</p>
+          <p>I’m a fourth-year BSIT student who has designed, built, and debugged a full-stack web and mobile system — open to OJT and entry-level opportunities across QA, web &amp; software development, UI/UX, and IT.</p>
           <div className="hero-actions">
             <div className="actions">
               <a className="btn" href="#project">View my projects</a>
@@ -683,7 +691,7 @@ export default function App() {
       <PhotoGallery
         id="deans-list"
         title="Dean's List Awards"
-        subtitle="Consistently recognized for academic excellence at USTP Jasaan Campus — Bachelor of Science in Information Technology."
+        subtitle="Consistently recognized for academic excellence at USTP Jasaan — Bachelor of Science in Information Technology."
         items={deansList}
         label="Dean's List award"
       />
@@ -694,9 +702,9 @@ export default function App() {
         label="Certificate or milestone"
       />
       <Section id="interests" title="Career interests">
-        <ul className="interests">{['Quality Assurance Engineering', 'Software Testing', 'Web Development', 'UI/UX Design', 'Software Quality and Improvement'].map(i => <li key={i}>{i}</li>)}</ul>
+        <ul className="interests">{['Quality Assurance & Software Testing', 'Web & Mobile Development', 'Junior Software Development', 'UI/UX Design & Prototyping', 'IT Support & Systems Administration'].map(i => <li key={i}>{i}</li>)}</ul>
       </Section>
-      <Section id="contact" title="Let’s talk about your OJT opening">
+      <Section id="contact" title="Let’s connect about opportunities">
         <div className="two">
           <div className="contact">
             <CopyEmail email={p.email} />
@@ -709,7 +717,7 @@ export default function App() {
         </div>
       </Section>
     </main>
-    <footer><div className="wrap">{p.name}, IT student and aspiring QA Engineer<br />© {new Date().getFullYear()} All rights reserved.<small className="footer-note">Built with React &amp; Vite · Tested for responsive layout and accessibility</small></div></footer>
+    <footer><div className="wrap">{p.name} · IT Student | Aspiring QA Engineer | Web Developer<br />© {new Date().getFullYear()} All rights reserved.<small className="footer-note">Built with React &amp; Vite · Tested for responsive layout and accessibility</small></div></footer>
     <button type="button" className={showTop ? 'to-top show' : 'to-top'} aria-label="Back to top" onClick={() => scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })}>
       <ArrowUp size={20} />
     </button>

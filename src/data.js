@@ -14,23 +14,24 @@ export const profile = {
 }
 
 export const about = {
-  quote: 'Building software taught me how many ways it can break. That is why quality assurance interests me.',
-  leadName: 'Hi, I’m Jealene Mae Ranido.',
+  quote: 'Building software end-to-end taught me both how to craft intuitive systems and how to verify that they hold up in the real world.',
+  leadName: 'Hi, I’m Jealene Mae Ranido,',
   paragraphs: [
-    'I’m a fourth-year BSIT student at USTP Jasaan who enjoys turning ideas into dependable web and mobile applications — and making sure they hold up under real-world use.',
-    'As project leader and main programmer for our capstone (FurEver Paw Care), I worked across the full lifecycle: designing UI/UX in Figma, building React and Expo Go interfaces, wiring Express APIs and Supabase databases, debugging edge cases, and co-authoring our peer-reviewed paper evaluated under the ISO/IEC 25010 software quality model.',
-    'Beyond the code, I love leading with people — collaborating closely, listening to each teammate’s ideas, and paying close attention to the small details that make software feel reliable. I’m always eager to learn from others, and I’m seeking a QA or IT OJT placement where I can bring that curiosity and care to a supportive team.',
+    'a fourth-year Bachelor of Science in Information Technology student, web & mobile developer, and aspiring Quality Assurance Engineer.',
+    'With hands-on experience in full-stack web and mobile development, UI/UX design, project leadership, debugging, and software testing, I have developed a strong appreciation for building reliable and user-friendly applications.',
+    'As the project leader and main programmer of our capstone, FurEver Paw Care, I gained experience throughout the software development lifecycle — including UI/UX prototyping, API integration, database management, ISO/IEC 25010 evaluation, and testing.',
+    'I am open to OJT and entry-level opportunities across QA testing, web and junior software development, UI/UX, and IT roles — ready to apply my technical foundation and grow within a collaborative team.',
   ],
   highlights: [
-    { value: '4×', label: "Dean's Lister", detail: 'BSIT · USTP Jasaan' },
-    { value: '1st', label: 'Published Author', detail: 'ISO/IEC 25010 Study' },
+    { value: '4×', label: "Dean's Lister", detail: '4 Semesters · USTP Jasaan' },
+    { value: 'First', label: 'Author – Published Research', detail: 'ISO/IEC 25010 Study' },
     { value: '2', label: 'Full-Stack Portals', detail: 'Web & Mobile Capstone' },
   ],
   facts: [
     ['Program', 'BS Information Technology (Expected 2027)'],
-    ['Focus', 'QA Engineering, Software Testing & Web Dev'],
+    ['Focus', 'Web & Mobile Dev, QA Testing & UI/UX Design'],
     ['Strengths', 'Collaborative leadership, active listening, detail-oriented & eager to learn'],
-    ['Availability', 'Open for QA / IT OJT placement'],
+    ['Open to', 'QA, Web & Software Dev, UI/UX & IT Roles'],
   ],
   pillars: [
     {
@@ -89,8 +90,9 @@ export const publication = {
   authors: ['Jealene Mae H. Ranido', 'Alexis Kate N. Pensona', 'Kirk Y. Aclo', 'Ella Mae P. Cayanong'],
   venue: 'Cognizance Journal of Multidisciplinary Studies (Vol. 6, Issue 5, ISSN: 0976-7797)',
   year: '2026',
-  link: 'https://www.academia.edu/167597174/A_Web_and_Mobile_Based_Veterinary_Clinic_Management_System_with_Pet_Monitoring_Real_Time_Telemedicine_and_SMS_Integration',
-  doi: '10.47760/cognizance.2026.v06i05.011',
+  doi: '10.47760/COGNIZANCE.2026.V06I05.011',
+  link: 'https://doi.org/10.47760/COGNIZANCE.2026.V06I05.011',
+  academiaLink: 'https://www.academia.edu/167597174/A_Web_and_Mobile_Based_Veterinary_Clinic_Management_System_with_Pet_Monitoring_Real_Time_Telemedicine_and_SMS_Integration',
   summary: 'Proposes a web and mobile veterinary clinic management system for Balingasag Dog and Cat Pet’s Clinic, combining electronic health records, automated appointment scheduling, inventory management, pet monitoring, real-time telemedicine, and SMS notifications. Developed using Agile methodology and evaluated with the ISO/IEC 25010 software quality model.',
 }
 
