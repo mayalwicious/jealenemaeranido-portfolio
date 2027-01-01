@@ -597,7 +597,7 @@ export default function App() {
           </div>
         </div>
         <div className="about-approach">
-          <h3>How I approach quality &amp; development</h3>
+          <h3>How I work &amp; collaborate</h3>
           <ol className="about-pillars">
             {about.pillars.map(item => (
               <li key={item.num} className="tilt-card" onPointerMove={e => tiltMove(e, 5)} onPointerLeave={tiltLeave}>

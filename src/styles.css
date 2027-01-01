@@ -613,7 +613,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 .about-approach{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
 .about-approach h3{font-size:clamp(1.2rem,2vw,1.4rem);letter-spacing:-.015em;margin-bottom:20px;color:var(--navy)}
-.about-pillars{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.about-pillars{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .about-pillars li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 28px -24px #1a214044}
 .about-pillars li:hover,.about-pillars li.tilting{box-shadow:0 20px 38px -24px #1a214066}
 .pillar-num{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--rose)}

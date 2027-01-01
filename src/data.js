@@ -19,7 +19,7 @@ export const about = {
   paragraphs: [
     'I’m a fourth-year BSIT student at USTP Jasaan who enjoys turning ideas into dependable web and mobile applications — and making sure they hold up under real-world use.',
     'As project leader and main programmer for our capstone (FurEver Paw Care), I worked across the full lifecycle: designing UI/UX in Figma, building React and Expo Go interfaces, wiring Express APIs and Supabase databases, debugging edge cases, and co-authoring our peer-reviewed paper evaluated under the ISO/IEC 25010 software quality model.',
-    'Building systems from scratch trained me to spot broken flows, unclear requirements, and subtle bugs early. Now I’m seeking a QA or IT OJT placement where I can pair a builder’s curiosity with a tester’s discipline.',
+    'Beyond the code, I love leading with people — collaborating closely, listening to each teammate’s ideas, and paying close attention to the small details that make software feel reliable. I’m always eager to learn from others, and I’m seeking a QA or IT OJT placement where I can bring that curiosity and care to a supportive team.',
   ],
   highlights: [
     { value: '4×', label: "Dean's Lister", detail: 'BSIT · USTP Jasaan' },
@@ -29,23 +29,29 @@ export const about = {
   facts: [
     ['Program', 'BS Information Technology (Expected 2027)'],
     ['Focus', 'QA Engineering, Software Testing & Web Dev'],
+    ['Strengths', 'Collaborative leadership, active listening, detail-oriented & eager to learn'],
     ['Availability', 'Open for QA / IT OJT placement'],
   ],
   pillars: [
     {
       num: '01',
-      title: 'Think like a user, trace like a developer',
-      text: 'Because I’ve built both UI and backend integrations, I don’t just notice when a flow breaks — I inspect requests in Postman, isolate root causes, and write clear reproduction steps.',
+      title: 'Lead with people, listen to every idea',
+      text: 'I genuinely enjoy collaborating and leading alongside a team — creating space for everyone’s ideas, keeping communication open, and turning shared input into organized action from kickoff to defense.',
     },
     {
       num: '02',
+      title: 'Detail-oriented builder & tester',
+      text: 'Because I’ve built both UI and backend integrations, I notice small edge cases and inconsistencies early — inspecting requests in Postman, isolating root causes, and writing clear reproduction steps.',
+    },
+    {
+      num: '03',
       title: 'Grounded in quality standards',
       text: 'From practicing structured test scenarios on purchase workflows to evaluating our capstone with ISO/IEC 25010, I treat quality as measurable across reliability, usability, and function.',
     },
     {
-      num: '03',
-      title: 'Clear documentation & ownership',
-      text: 'As capstone team lead and primary documentation contributor, I keep projects organized with readable specs, honest bug tracking, and steady follow-through from kickoff to defense.',
+      num: '04',
+      title: 'Eager to learn & steady in ownership',
+      text: 'Whether picking up automated testing tools, refining SQL queries, or learning from feedback and code reviews, I stay curious, coachable, and consistent in seeing tasks through.',
     },
   ],
 }
@@ -55,7 +61,7 @@ export const skills = [
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite']],
   ['Backend and data', ['Node.js', 'Express.js', 'Supabase', 'PostgreSQL']],
   ['Design and collaboration', ['Figma', 'UI/UX design', 'GitHub', 'Visual Studio Code']],
-  ['Communication', ['System documentation', 'Technical research']],
+  ['Communication & leadership', ['System documentation', 'Technical research', 'Collaborative leadership', 'Active listening']],
 ]
 
 export const learning = [
