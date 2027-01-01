@@ -162,6 +162,7 @@ export const education = {
     strand: 'Accountancy, Business and Management (ABM)',
     school: "St. Rita's College of Balingasag",
     location: 'Brgy. 3, Balingasag, Misamis Oriental',
+    honor: 'Graduated With Academic Distinction',
     note: 'Built a foundation in business processes, accounting logic, and structured documentation before transitioning into BS Information Technology — useful when testing real-world clinic and purchasing workflows.',
   },
 }

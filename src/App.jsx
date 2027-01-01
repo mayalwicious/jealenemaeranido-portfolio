@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass, GraduationCap, FlaskConical, Send, ClipboardCheck } from 'lucide-react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass, GraduationCap, FlaskConical, Send, ClipboardCheck, Award } from 'lucide-react'
 import { profile as p, about, skills, learning, features, myRole, experience, education as edu, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
@@ -728,6 +728,7 @@ export default function App() {
               <h3>{edu.secondary.strand}</h3>
               <p className="edu-school">{edu.secondary.school}</p>
               <p className="edu-campus"><MapPin size={15} aria-hidden="true" />{edu.secondary.location}</p>
+              {edu.secondary.honor && <p className="edu-honor"><Award size={15} aria-hidden="true" />{edu.secondary.honor}</p>}
             </div>
             <p className="edu-sec-note">{edu.secondary.note}</p>
           </div>
