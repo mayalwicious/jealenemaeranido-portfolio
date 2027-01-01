@@ -104,10 +104,10 @@ export const experience = [
 ]
 
 export const education = {
-  eyebrow: '4th-Year BSIT · Expected Graduation 2027',
+  eyebrow: 'Tertiary · 2023 – Present · Expected Graduation 2027',
   degree: 'Bachelor of Science in Information Technology',
-  school: 'University of Science and Technology of Southern Philippines (USTP)',
-  campus: 'Jasaan Campus · Misamis Oriental',
+  school: 'University of Science and Technology of Southern Philippines (USTP) — Jasaan Campus',
+  campus: 'Lower Jasaan, Jasaan, Misamis Oriental',
   gpa: '1.60',
   gpaLabel: "Recent GPA · Dean's List",
   gpaNote: 'AY 2025–2026 (1st & 2nd Sem)',
@@ -137,6 +137,13 @@ export const education = {
     'REST APIs & Debugging',
     'Technical Research & Documentation',
   ],
+  secondary: {
+    eyebrow: 'Senior High School · 2021 – 2023',
+    strand: 'Accountancy, Business and Management (ABM)',
+    school: "St. Rita's College of Balingasag",
+    location: 'Brgy. 3, Balingasag, Misamis Oriental',
+    note: 'Built a foundation in business processes, accounting logic, and structured documentation before transitioning into BS Information Technology — useful when testing real-world clinic and purchasing workflows.',
+  },
 }
 
 // Add your achievement or certificate photos in /public/images/achievements/.

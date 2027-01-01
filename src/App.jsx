@@ -511,7 +511,7 @@ export default function App() {
     assign('#project .arch, #project .demo-video', 'reveal-flip-x')
     assign('#research .paper', 'reveal-blur')
     assign('#experience article', 'reveal-diagonal')
-    assign('#education .edu-card', 'reveal-up')
+    assign('#education .edu-card, #education .edu-secondary', 'reveal-up')
     assign('#education .edu-milestones li', 'reveal-left')
     assign('#education .edu-focus', 'reveal-right')
     assign('#deans-list .achieve-card', 'reveal-flip-y')
@@ -668,6 +668,17 @@ export default function App() {
             </div>
           </div>
         </div>
+        {edu.secondary && (
+          <div className="edu-secondary">
+            <div className="edu-sec-main">
+              <span className="edu-eyebrow">{edu.secondary.eyebrow}</span>
+              <h3>{edu.secondary.strand}</h3>
+              <p className="edu-school">{edu.secondary.school}</p>
+              <p className="edu-campus"><MapPin size={15} aria-hidden="true" />{edu.secondary.location}</p>
+            </div>
+            <p className="edu-sec-note">{edu.secondary.note}</p>
+          </div>
+        )}
       </Section>
       <PhotoGallery
         id="deans-list"
