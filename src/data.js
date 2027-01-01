@@ -103,6 +103,42 @@ export const experience = [
   ['Academic development work', 'University projects', 'Built web-based information systems, designed mobile interfaces, worked with APIs, and wrote technical documentation as part of team projects.'],
 ]
 
+export const education = {
+  eyebrow: '4th-Year BSIT · Expected Graduation 2027',
+  degree: 'Bachelor of Science in Information Technology',
+  school: 'University of Science and Technology of Southern Philippines (USTP)',
+  campus: 'Jasaan Campus · Misamis Oriental',
+  gpa: '1.60',
+  gpaLabel: "Recent GPA · Dean's List",
+  gpaNote: 'AY 2025–2026 (1st & 2nd Sem)',
+  milestones: [
+    {
+      period: '2023–2026',
+      title: "Consistent Dean's Lister (4× Honors)",
+      detail: 'Earned Second and Third Honors across consecutive semesters, recognized by the Society of Computer Enthusiasts.',
+    },
+    {
+      period: '2026',
+      title: 'Defended Capstone & Published Research',
+      detail: 'Led and programmed FurEver Paw Care (Web & Mobile) and published as first author in Cognizance Journal of Multidisciplinary Studies (ISO/IEC 25010).',
+    },
+    {
+      period: '2024–2025',
+      title: 'NSTP Recognition & Specialized Training',
+      detail: 'Awarded Best in Project Proposal (NSTP-CWTS), completed Wadhwani Ignite Philippines (42 hours) and eTESDA Workplace Data Privacy.',
+    },
+  ],
+  focusAreas: [
+    'Web & Mobile Development',
+    'Software Testing & Quality Assurance',
+    'ISO/IEC 25010 Evaluation',
+    'Database Systems (PostgreSQL)',
+    'UI/UX Design & Prototyping',
+    'REST APIs & Debugging',
+    'Technical Research & Documentation',
+  ],
+}
+
 // Add your achievement or certificate photos in /public/images/achievements/.
 // Example entry:
 // { title: 'Best Capstone Project', org: 'USTP Jasaan', year: '2026', image: 'images/achievements/capstone-award.jpg', note: 'Awarded during capstone defense.' }

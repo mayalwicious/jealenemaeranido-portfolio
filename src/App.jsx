@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass } from 'lucide-react'
-import { profile as p, about, skills, learning, features, myRole, experience, deansList, achievements, publication as pub } from './data.js'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass, GraduationCap } from 'lucide-react'
+import { profile as p, about, skills, learning, features, myRole, experience, education as edu, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a web and mobile capstone system', 'Led its team and did the main programming', 'Practiced testing a purchase workflow', 'Open to a QA or IT OJT placement']
@@ -511,7 +511,9 @@ export default function App() {
     assign('#project .arch, #project .demo-video', 'reveal-flip-x')
     assign('#research .paper', 'reveal-blur')
     assign('#experience article', 'reveal-diagonal')
-    assign('#education h3, #education p', 'reveal-pop')
+    assign('#education .edu-card', 'reveal-up')
+    assign('#education .edu-milestones li', 'reveal-left')
+    assign('#education .edu-focus', 'reveal-right')
     assign('#deans-list .achieve-card', 'reveal-flip-y')
     assign('#achievements .achieve-card', i => (i % 2 === 0 ? 'reveal-tilt-l' : 'reveal-tilt-r'))
     assign('#interests .interests li', 'reveal-sweep')
@@ -622,8 +624,50 @@ export default function App() {
         {experience.map(([role, where, text]) => <article key={role}><div><h3>{role}</h3><span>{where}</span></div><p>{text}</p></article>)}
       </Section>
       <Section id="education" title="Education" className="blush">
-        <h3>Bachelor of Science in Information Technology</h3>
-        <p>University of Science and Technology of Southern Philippines (USTP), Jasaan Campus<br />Expected graduation: 2027</p>
+        <div className="edu-card">
+          <div className="edu-head">
+            <div className="edu-degree">
+              <div className="edu-eyebrow">
+                <GraduationCap size={18} aria-hidden="true" />
+                <span>{edu.eyebrow}</span>
+              </div>
+              <h3>{edu.degree}</h3>
+              <p className="edu-school">{edu.school}</p>
+              <p className="edu-campus"><MapPin size={15} aria-hidden="true" />{edu.campus}</p>
+            </div>
+            <div className="edu-standing" aria-label="Academic standing">
+              <strong>{edu.gpa}</strong>
+              <span>{edu.gpaLabel}</span>
+              <small>{edu.gpaNote}</small>
+            </div>
+          </div>
+          <div className="edu-body">
+            <div className="edu-milestones-col">
+              <h4>Academic milestones</h4>
+              <ol className="edu-milestones">
+                {edu.milestones.map(m => (
+                  <li key={m.title}>
+                    <span className="edu-period">{m.period}</span>
+                    <div>
+                      <strong>{m.title}</strong>
+                      <p>{m.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="edu-focus">
+              <h4>Core academic focus</h4>
+              <ul className="tags">
+                {edu.focusAreas.map(area => <li key={area}>{area}</li>)}
+              </ul>
+              <div className="edu-links">
+                <a href="#deans-list">View Dean&apos;s List awards <ArrowRight size={15} aria-hidden="true" /></a>
+                <a href="#research">View published research <ArrowRight size={15} aria-hidden="true" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
       </Section>
       <PhotoGallery
         id="deans-list"
