@@ -1,11 +1,17 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass, GraduationCap } from 'lucide-react'
+import { Menu, X, Mail, Phone, MapPin, Check, Play, ImageIcon, FileText, Copy, ExternalLink, ChevronLeft, ChevronRight, Linkedin, Github, Monitor, Smartphone, Sun, Moon, Download, Server, Database, MessageSquare, ArrowRight, ArrowUp, Video, Compass, GraduationCap, FlaskConical, Send, ClipboardCheck } from 'lucide-react'
 import { profile as p, about, skills, learning, features, myRole, experience, education as edu, deansList, achievements, publication as pub } from './data.js'
 
 const nav = ['About', 'Skills', 'Project', 'Research', 'Experience', 'Education', 'Contact']
 const checks = ['Built a full-stack web and mobile capstone system', 'Led the team from UI/UX design to live defense', 'Published peer-reviewed research (ISO/IEC 25010)', 'Open to QA, web dev, software dev, or IT roles']
 
 const roles = ['IT Student', 'Aspiring QA Engineer', 'Web Developer']
+const learnIcons = {
+  test: <FlaskConical size={16} aria-hidden="true" />,
+  db: <Database size={16} aria-hidden="true" />,
+  api: <Send size={16} aria-hidden="true" />,
+  qa: <ClipboardCheck size={16} aria-hidden="true" />,
+}
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Typing effect that cycles through roles
@@ -16,9 +22,9 @@ function Typer() {
   useEffect(() => {
     if (reduced()) { setN(roles[i].length); return }
     let t
-    if (!del && n < roles[i].length) t = setTimeout(() => setN(n + 1), 70)
-    else if (!del) t = setTimeout(() => setDel(true), 1800)
-    else if (n > 0) t = setTimeout(() => setN(n - 1), 35)
+    if (!del && n < roles[i].length) t = setTimeout(() => setN(n + 1), 65)
+    else if (!del) t = setTimeout(() => setDel(true), 2000)
+    else if (n > 0) t = setTimeout(() => setN(n - 1), 32)
     else { setDel(false); setI((i + 1) % roles.length) }
     return () => clearTimeout(t)
   }, [n, del, i])
@@ -30,7 +36,7 @@ function Typer() {
   )
 }
 
-// Subtle drifting constellation particle network (matches light/dark theme)
+// Subtle drifting constellation particle network with gentle cursor interaction
 function ConstellationBg({ theme }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -40,32 +46,59 @@ function ConstellationBg({ theme }) {
     const ctx = canvas.getContext('2d')
     let w = 0, h = 0, raf
     const pts = []
+    const pointer = { x: -999, y: -999, active: false }
+    const fine = matchMedia('(pointer: fine)').matches
+    const onMove = e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true }
+    const onLeave = () => { pointer.active = false }
     const resize = () => {
       w = canvas.width = innerWidth
       h = canvas.height = innerHeight
-      const count = w < 700 ? 24 : 44
+      const count = w < 700 ? 22 : 40
       pts.length = 0
       for (let i = 0; i < count; i++) {
         pts.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.6 + 1.1,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: (Math.random() - 0.5) * 0.24,
+          r: Math.random() * 1.5 + 1,
         })
       }
     }
     resize()
     addEventListener('resize', resize, { passive: true })
+    if (fine) {
+      addEventListener('pointermove', onMove, { passive: true })
+      document.addEventListener('mouseleave', onLeave)
+    }
     const dark = theme === 'dark'
-    const dotColor = dark ? 'rgba(240,138,176,0.48)' : 'rgba(156,58,92,0.22)'
+    const dotColor = dark ? 'rgba(240,138,176,0.38)' : 'rgba(156,58,92,0.18)'
     const lineRgb = dark ? '240,138,176' : '156,58,92'
-    const maxDist = 145
+    const maxDist = 140
+    const cursorDist = 165
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
       ctx.fillStyle = dotColor
       for (let i = 0; i < pts.length; i++) {
         const a = pts[i]
+        if (pointer.active) {
+          const cx = pointer.x - a.x, cy = pointer.y - a.y
+          const cd = Math.hypot(cx, cy)
+          if (cd > 18 && cd < cursorDist) {
+            const pull = (1 - cd / cursorDist) * 0.012
+            a.x += cx * pull
+            a.y += cy * pull
+          }
+          if (cd < cursorDist) {
+            const alpha = (1 - cd / cursorDist) * (dark ? 0.22 : 0.12)
+            ctx.strokeStyle = `rgba(${lineRgb},${alpha.toFixed(3)})`
+            ctx.lineWidth = 0.9
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(pointer.x, pointer.y)
+            ctx.stroke()
+          }
+        }
         a.x += a.vx; a.y += a.vy
         if (a.x < -10) a.x = w + 10
         if (a.x > w + 10) a.x = -10
@@ -79,9 +112,9 @@ function ConstellationBg({ theme }) {
           const dx = a.x - b.x, dy = a.y - b.y
           const d = Math.hypot(dx, dy)
           if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * (dark ? 0.2 : 0.12)
+            const alpha = (1 - d / maxDist) * (dark ? 0.16 : 0.1)
             ctx.strokeStyle = `rgba(${lineRgb},${alpha.toFixed(3)})`
-            ctx.lineWidth = 1
+            ctx.lineWidth = 0.9
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
@@ -95,6 +128,10 @@ function ConstellationBg({ theme }) {
     return () => {
       cancelAnimationFrame(raf)
       removeEventListener('resize', resize)
+      if (fine) {
+        removeEventListener('pointermove', onMove)
+        document.removeEventListener('mouseleave', onLeave)
+      }
     }
   }, [theme])
   return <canvas className="constellation" ref={ref} aria-hidden="true" />
@@ -213,7 +250,7 @@ function TestRun() {
       <div><strong>Why interview me?</strong>
         <button onClick={() => setRun(run + 1)}><Play size={14} />{run ? 'Run again' : 'Run the check'}</button></div>
       <ul key={run} aria-live="polite">
-        {checks.map((c, i) => <li key={c} className={run ? 'pass' : ''} style={{ animationDelay: i * 0.25 + 's' }}>
+        {checks.map((c, i) => <li key={c} className={run ? 'pass' : 'check-enter'} style={{ '--i': i, animationDelay: run ? i * 0.22 + 's' : (0.55 + i * 0.1) + 's' }}>
           <i>{run > 0 && <Check size={13} />}</i>{c}</li>)}
       </ul>
     </div>
@@ -511,9 +548,9 @@ export default function App() {
     assign('#about .about-stats li', 'reveal-pop')
     assign('#about .about-approach h3', 'reveal-up')
     assign('#about .about-pillars li', 'reveal-up')
-    assign('#skills dl > div', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
+    assign('#skills dl > div', 'reveal-up')
     assign('#skills .learning', 'reveal-up')
-    assign('#skills .learning-grid li', 'reveal-flip-x')
+    assign('#skills .learning-grid li', 'reveal-up')
     assign('#project .portals .portal', i => (i % 2 === 0 ? 'reveal-left' : 'reveal-right'))
     assign('#project .explorer', 'reveal-zoom')
     assign('#project .arch, #project .demo-video', 'reveal-flip-x')
@@ -554,7 +591,7 @@ export default function App() {
         <div>
           <h1>{p.name}</h1>
           <Typer />
-          <p>I’m a fourth-year BSIT student who has designed, built, and debugged a full-stack web and mobile system — open to OJT and entry-level opportunities across QA, web &amp; software development, UI/UX, and IT.</p>
+          <p>I’m a fourth-year BSIT student with experience in web and mobile development, project leadership, and software testing. I enjoy building useful applications, solving technical problems, and continuously improving software quality.</p>
           <div className="hero-actions">
             <div className="actions">
               <a className="btn" href="#project">View my projects</a>
@@ -618,11 +655,19 @@ export default function App() {
         </div>
       </Section>
       <Section id="skills" title="Technical skills">
-        <dl>{skills.map(([g, list]) => <div key={g}><dt>{g}</dt><dd><ul className="tags">{list.map(s => <li key={s}>{s}</li>)}</ul></dd></div>)}</dl>
+        <dl>{skills.map(([g, list]) => <div key={g}><dt>{g}</dt><dd><ul className="tags">{list.map((s, idx) => <li key={s} style={{ '--t': idx }}>{s}</li>)}</ul></dd></div>)}</dl>
         <div className="learning">
           <div className="learning-head"><Compass size={18} aria-hidden="true" /><h3>Currently learning &amp; roadmap</h3></div>
           <ul className="learning-grid">
-            {learning.map(([topic, note]) => <li key={topic} className="tilt-card" onPointerMove={e => tiltMove(e, 6)} onPointerLeave={tiltLeave}><strong>{topic}</strong><span>{note}</span></li>)}
+            {learning.map(([topic, note, icon]) => (
+              <li key={topic} className="tilt-card" onPointerMove={e => tiltMove(e, 5)} onPointerLeave={tiltLeave}>
+                <div className="learn-title">
+                  {icon && <span className="learn-icon">{learnIcons[icon]}</span>}
+                  <strong>{topic}</strong>
+                </div>
+                <span>{note}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </Section>

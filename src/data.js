@@ -62,14 +62,14 @@ export const skills = [
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite']],
   ['Backend and data', ['Node.js', 'Express.js', 'Supabase', 'PostgreSQL']],
   ['Design and collaboration', ['Figma', 'UI/UX design', 'GitHub', 'Visual Studio Code']],
-  ['Communication & leadership', ['System documentation', 'Technical research', 'Collaborative leadership', 'Active listening']],
+  ['Professional & collaboration skills', ['System documentation', 'Technical research', 'Collaborative leadership', 'Active listening']],
 ]
 
 export const learning = [
-  ['Playwright / Cypress', 'Automated end-to-end UI testing'],
-  ['SQL joins & indexing', 'Strengthening PostgreSQL & Supabase queries'],
-  ['Postman test scripts', 'Writing API assertions and collections'],
-  ['ISTQB fundamentals', 'Structured test design and bug reporting'],
+  ['Playwright / Cypress', 'Automated end-to-end UI testing', 'test'],
+  ['SQL joins & indexing', 'Strengthening PostgreSQL & Supabase queries', 'db'],
+  ['Postman test scripts', 'Writing API assertions and collections', 'api'],
+  ['ISTQB fundamentals', 'Structured test design and bug reporting', 'qa'],
 ]
 
 export const features = [
@@ -106,9 +106,21 @@ export const myRole = [
 ]
 
 export const experience = [
-  ['Capstone: project leader and main programmer', 'FurEver Paw Care', 'Led a collaborative project, did the main programming, and helped prepare and present it at our capstone defense.'],
-  ['QA assessment activities', 'Testing practice', 'Worked with test scenarios and tested a product purchasing workflow.'],
-  ['Academic development work', 'University projects', 'Built web-based information systems, designed mobile interfaces, worked with APIs, and wrote technical documentation as part of team projects.'],
+  [
+    'Capstone: Project Leader and Main Programmer',
+    'FurEver Paw Care',
+    'Led a collaborative development project and handled major programming responsibilities. Participated in debugging, identifying functional issues, testing implemented features, resolving errors, and validating system workflows throughout development.',
+  ],
+  [
+    'Software Testing Practice',
+    'QA Assessment Activity',
+    'Completed a practical QA assessment involving test scenarios and a product purchasing workflow, gaining initial exposure to structured software testing activities.',
+  ],
+  [
+    'Academic Development Work',
+    'University Projects',
+    'Developed web-based information systems, designed mobile interfaces, integrated APIs, and prepared technical documentation as part of collaborative academic projects.',
+  ],
 ]
 
 export const education = {
